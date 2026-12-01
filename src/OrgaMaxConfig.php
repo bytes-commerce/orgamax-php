@@ -12,19 +12,6 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\SimpleCache\CacheInterface;
 use Webmozart\Assert\Assert;
 
-/**
- * Immutable configuration for {@see OrgaMaxClient}.
- *
- * Pass parameters once, then build the client via {@see OrgaMaxClient::fromConfig()}
- * or {@see OrgaMaxClientBuilder::toConfig()}. Withers return a new instance so the
- * DTO is safe to share across threads / long-lived services.
- *
- * The constructor uses nullable types for the optional PSR-18 / PSR-17 / cache /
- * token-provider fields. They are resolved to sensible defaults inside
- * {@see OrgaMaxClient::fromConfig()} — see `phpstan.neon` for the scoped
- * ignoreErrors entry that acknowledges these nullable params are part of the
- * public factory contract.
- */
 final readonly class OrgaMaxConfig
 {
     public const string DEFAULT_BASE_URL = 'https://api.orgamax.de/openapi';
@@ -46,10 +33,6 @@ final readonly class OrgaMaxConfig
         Assert::stringNotEmpty($baseUrl, 'Base URL must not be empty.');
     }
 
-    /**
-     * Named constructor for the common case — production defaults, PSR-18 /
-     * PSR-17 auto-discovery, in-memory token cache, cached token provider.
-     */
     public static function default(
         string $apiKey,
         string $apiSecret,
@@ -143,11 +126,6 @@ final readonly class OrgaMaxConfig
         );
     }
 
-    /**
-     * Shortcut for {@see \BytesCommerce\Orgamax\Auth\StaticTokenProvider}.
-     * Wires the supplied JWT directly into the auth pipeline — handy for
-     * CI, tests, or scenarios where the token is minted out of band.
-     */
     public function withStaticToken(string $bearerToken): self
     {
         return $this->withTokenProvider(new StaticTokenProvider($bearerToken));

@@ -9,15 +9,7 @@ use Override;
 use Psr\SimpleCache\CacheInterface;
 
 /**
- * Process-local in-memory PSR-16 cache — used as a default when the user does
- * not inject their own cache implementation. Tokens survive across requests
- * inside the same PHP process (e.g. one HTTP request handled by a long-running
- * worker) but not across separate process executions.
- *
  * @internal The nullable/default signatures on `get`/`getMultiple`/`set`/`setMultiple`
- *           are dictated by the PSR-16 contract (PSR-16 v3 §1.1 CacheInterface).
- *           They are flagged by the strict ergebnis rules but cannot be changed
- *           without violating the upstream interface specification.
  */
 final class InMemoryTokenCache implements CacheInterface
 {
@@ -78,14 +70,15 @@ final class InMemoryTokenCache implements CacheInterface
 
     /**
      * @phpstan-ignore-next-line Contravariant — see PSR-16 signature. PHPDoc
-     *                                    tightening is intentional.
      *
      * @param iterable<int|string, mixed> $values
      */
     #[Override]
     public function setMultiple(iterable $values, DateInterval|int|null $ttl = null): bool
     {
-        /** @var mixed $value */
+        /**
+         * @var mixed $value
+         */
         foreach ($values as $key => $value) {
             $stringKey = is_string($key) ? $key : (string) $key;
             $this->values[$stringKey] = $value;

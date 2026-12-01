@@ -21,8 +21,6 @@ final readonly class Customer
     }
 
     /**
-     * `POST /customer/` — createCustomer.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -36,8 +34,6 @@ final readonly class Customer
     }
 
     /**
-     * `PUT /customer/{id}` — putCustomer.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(string $id, array $payload): Response
@@ -53,16 +49,6 @@ final readonly class Customer
     }
 
     /**
-     * Create-or-update a customer in a single call.
-     *
-     * - When `$id` is an empty string (the default), the request becomes
-     *   `POST /customer/` (create).
-     * - When `$id` is supplied, the request becomes `PUT /customer/{id}`
-     *   (update).
-     *
-     * Convenient when the caller already has a record id and wants to
-     * "save" a record without branching on create vs. update themselves.
-     *
      * @param array<string, mixed> $payload
      */
     public function upsert(array $payload, string $id = ''): Response
@@ -74,9 +60,6 @@ final readonly class Customer
         return $this->create($payload);
     }
 
-    /**
-     * `GET /customer/{id}` — getCustomer.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Customer id must not be empty.');
@@ -89,9 +72,6 @@ final readonly class Customer
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /customer` — getCustomers.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

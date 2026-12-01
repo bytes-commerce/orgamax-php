@@ -21,10 +21,6 @@ final readonly class DeliveryNote
     ) {
     }
 
-    /**
-     * `GET /deliveryNote/document/{id}` — getdeliveryNoteDocument.
-     * Returns the binary PDF stream of the delivery note.
-     */
     public function downloadDocument(string $id): BinaryResponse
     {
         Assert::stringNotEmpty($id, 'DeliveryNote id must not be empty.');
@@ -37,9 +33,6 @@ final readonly class DeliveryNote
         return BinaryResponse::fromPsrResponse($response);
     }
 
-    /**
-     * `GET /deliveryNote/{id}` — getdeliveryNote.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'DeliveryNote id must not be empty.');
@@ -52,9 +45,6 @@ final readonly class DeliveryNote
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /deliveryNote` — getDeliveryNotes.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

@@ -26,7 +26,6 @@ final class StaticTokenProvider implements OrgaMaxTokenProvider
     #[Override]
     public function invalidate(): void
     {
-        // No-op: a static token is whatever the user gave us.
     }
 
     public function update(string $bearerToken): void

@@ -99,7 +99,6 @@ final class OrgaMaxClientTest extends TestCase
     {
         $client = $this->makeClient();
 
-        // Page 1: 2 items, total=3
         $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
             'data' => [[
                 'id' => 'a',
@@ -112,7 +111,6 @@ final class OrgaMaxClientTest extends TestCase
                 'offset' => 0,
             ],
         ], \JSON_THROW_ON_ERROR)));
-        // Page 2: 1 item, total=3
         $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
             'data' => [[
                 'id' => 'c',
@@ -164,7 +162,6 @@ final class OrgaMaxClientTest extends TestCase
     {
         $client = $this->makeClient();
 
-        // 3 pages of 2 items each, total=5 (last page is partial)
         $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
             'data' => [[
                 'id' => 1,

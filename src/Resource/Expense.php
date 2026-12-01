@@ -21,8 +21,6 @@ final readonly class Expense
     }
 
     /**
-     * `POST /expense/` — createExpense.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -35,9 +33,6 @@ final readonly class Expense
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `DELETE /expense/{id}` — deleteExpense.
-     */
     public function delete(string $id): void
     {
         Assert::stringNotEmpty($id, 'Expense id must not be empty.');
@@ -48,9 +43,6 @@ final readonly class Expense
         );
     }
 
-    /**
-     * `GET /expense/{id}` — getExpense.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Expense id must not be empty.');
@@ -64,8 +56,6 @@ final readonly class Expense
     }
 
     /**
-     * `PUT /expense/{id}` — updateExpense.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(string $id, array $payload): Response
@@ -80,9 +70,6 @@ final readonly class Expense
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `DELETE /expense/receipt/{id}` — deleteExpenseReceipt.
-     */
     public function deleteReceipt(string $receiptId): void
     {
         Assert::stringNotEmpty($receiptId, 'Receipt id must not be empty.');
@@ -93,9 +80,6 @@ final readonly class Expense
         );
     }
 
-    /**
-     * `GET /expense` — getExpenses.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

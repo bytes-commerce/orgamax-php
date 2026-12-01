@@ -18,9 +18,6 @@ final readonly class User
     ) {
     }
 
-    /**
-     * `GET /user` — getUsers.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

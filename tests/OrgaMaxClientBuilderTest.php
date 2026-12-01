@@ -103,7 +103,6 @@ final class OrgaMaxClientBuilderTest extends TestCase
         self::assertSame('o', $config->ownershipId);
         self::assertSame('https://staging.example.com/openapi', $config->baseUrl);
 
-        // Builder is still mutable — mutating it must NOT affect the frozen config.
         $builder->withApiKey('different-key');
         self::assertSame('k', $config->apiKey, 'config must be unaffected by later builder mutations');
     }

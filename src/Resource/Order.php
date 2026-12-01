@@ -22,12 +22,6 @@ final readonly class Order
     }
 
     /**
-     * `POST /order/{id}/invoice` — postorderInvoice (DRAFT AN INVOICE FROM AN ORDER).
-     *
-     * This is the primary entry point for turning an existing OrgaMax order
-     * into an invoice. The optional payload can carry invoice adjustments
-     * (date, due-date, customer-vat-id, etc.).
-     *
      * @param array<string, mixed> $payload
      */
     public function createInvoice(string $orderId, array $payload = []): Response
@@ -43,8 +37,6 @@ final readonly class Order
     }
 
     /**
-     * `POST /order/` — postorder (create a new order).
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -57,9 +49,6 @@ final readonly class Order
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /order/document/{id}` — getOrderDocument.
-     */
     public function downloadDocument(string $id): BinaryResponse
     {
         Assert::stringNotEmpty($id, 'Order id must not be empty.');
@@ -72,9 +61,6 @@ final readonly class Order
         return BinaryResponse::fromPsrResponse($response);
     }
 
-    /**
-     * `GET /order/{id}` — getOrder.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Order id must not be empty.');
@@ -87,9 +73,6 @@ final readonly class Order
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /order` — getOrders.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

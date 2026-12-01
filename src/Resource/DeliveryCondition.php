@@ -20,9 +20,6 @@ final readonly class DeliveryCondition
     ) {
     }
 
-    /**
-     * `GET /setting/deliveryCondition` — getDeliveryConditions.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -41,9 +38,6 @@ final readonly class DeliveryCondition
         return ListResponse::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /setting/deliveryCondition/{id}` — getDeliveryCondition.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'DeliveryCondition id must not be empty.');
@@ -57,8 +51,6 @@ final readonly class DeliveryCondition
     }
 
     /**
-     * `PUT /setting/deliveryCondition/{id}` — updateDeliveryCondition.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(string $id, array $payload): Response
@@ -74,8 +66,6 @@ final readonly class DeliveryCondition
     }
 
     /**
-     * `POST /setting/deliveryCondition/` — createDeliveryCondition.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response

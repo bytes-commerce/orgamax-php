@@ -89,7 +89,6 @@ final class RetryHandlerTest extends TestCase
                 throw new ValidationException('bad payload', 422, [], [], new RuntimeException());
             });
         } catch (ValidationException) {
-            // expected
         }
 
         self::assertSame(1, $calls, 'must not retry 4xx errors that are not rate-limit or auth');
@@ -106,7 +105,6 @@ final class RetryHandlerTest extends TestCase
                 throw new TransportException('always fails', 0, [], [], new RuntimeException());
             });
         } catch (TransportException) {
-            // expected
         }
 
         self::assertSame(3, $calls, 'first attempt + 2 retries = 3 calls');

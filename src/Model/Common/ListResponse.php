@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace BytesCommerce\Orgamax\Model\Common;
 
-/**
- * Generic list envelope `{ "data": [...], "meta": { "total", "limit", "offset" } }`.
- *
- * Used by every list endpoint (Article, Customer, Invoice, ...). Each list
- * endpoint exposes `total`, `limit`, `offset`; the records inside `data`
- * stay untyped.
- */
 final readonly class ListResponse
 {
     /**
@@ -32,7 +25,9 @@ final readonly class ListResponse
         $items = [];
         $rawData = $payload['data'] ?? [];
         if (is_array($rawData)) {
-            /** @var mixed $entry */
+            /**
+             * @var mixed $entry
+             */
             foreach ($rawData as $entry) {
                 if (is_array($entry)) {
                     /** @var array<int|string, mixed> $entry */

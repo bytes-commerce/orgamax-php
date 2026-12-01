@@ -21,9 +21,7 @@ final readonly class Article
     }
 
     /**
-     * `POST /article/` — createArticle.
-     *
-     * @param array<string, mixed> $payload The full request body.
+     * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
     {
@@ -36,13 +34,6 @@ final readonly class Article
     }
 
     /**
-     * Create-or-update an article in a single call.
-     *
-     * - When `$id` is an empty string (the default), the request becomes
-     *   `POST /article/` (create).
-     * - When `$id` is supplied, the request becomes `PUT /article/{id}`
-     *   (update).
-     *
      * @param array<string, mixed> $payload
      */
     public function upsert(array $payload, string $id = ''): Response
@@ -54,9 +45,6 @@ final readonly class Article
         return $this->create($payload);
     }
 
-    /**
-     * `GET /article/` — getArticles.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -75,9 +63,6 @@ final readonly class Article
         return ListResponse::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /article/{id}` — getArticle.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Article id must not be empty.');
@@ -91,8 +76,6 @@ final readonly class Article
     }
 
     /**
-     * `PUT /article/{id}` — putArticle.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(string $id, array $payload): Response
@@ -107,9 +90,6 @@ final readonly class Article
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `DELETE /article/{id}` — deleteArticle.
-     */
     public function delete(string $id): void
     {
         Assert::stringNotEmpty($id, 'Article id must not be empty.');
@@ -121,8 +101,6 @@ final readonly class Article
     }
 
     /**
-     * `POST /setting/article` — createArticleSetting.
-     *
      * @param array<string, mixed> $payload
      */
     public function createSetting(array $payload): Response

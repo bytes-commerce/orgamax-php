@@ -90,7 +90,6 @@ final class ArticleTest extends TestCase
         $sent = $this->client->sentRequests[0];
         self::assertSame('GET', $sent->getMethod());
         self::assertSame('/openapi/article/', $sent->getUri()->getPath());
-        // Verify limit appears in query
         $query = [];
         parse_str($sent->getUri()->getQuery(), $query);
         self::assertSame('25', $query['limit'] ?? null);

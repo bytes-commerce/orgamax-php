@@ -21,8 +21,6 @@ final readonly class Todo
     }
 
     /**
-     * `POST /todo/` — createTodo.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -36,8 +34,6 @@ final readonly class Todo
     }
 
     /**
-     * `POST /todo/{id}/message` — createTodoMessage.
-     *
      * @param array<string, mixed> $payload
      */
     public function addMessage(string $id, array $payload): Response
@@ -52,9 +48,6 @@ final readonly class Todo
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `DELETE /todo/{id}` — deleteToDo.
-     */
     public function delete(string $id): void
     {
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
@@ -65,9 +58,6 @@ final readonly class Todo
         );
     }
 
-    /**
-     * `GET /todo/{id}` — getTodoMessages.
-     */
     public function messages(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
@@ -81,8 +71,6 @@ final readonly class Todo
     }
 
     /**
-     * `PUT /todo/{id}` — setDate.
-     *
      * @param array<string, mixed> $payload
      */
     public function setDate(string $id, array $payload): Response
@@ -98,10 +86,6 @@ final readonly class Todo
     }
 
     /**
-     * `POST /todo/message/{id}` — deleteTodoMessage.
-     *
-     * The OpenAPI uses POST for message deletion (legacy). Pass the message id.
-     *
      * @param array<string, mixed> $payload
      */
     public function deleteMessage(string $messageId, array $payload = []): void
@@ -114,9 +98,6 @@ final readonly class Todo
         );
     }
 
-    /**
-     * `GET /todo` — getTodos.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -136,8 +117,6 @@ final readonly class Todo
     }
 
     /**
-     * `PUT /todo/{id}/link` — linkToTodo.
-     *
      * @param array<string, mixed> $payload
      */
     public function link(string $id, array $payload): Response
@@ -153,8 +132,6 @@ final readonly class Todo
     }
 
     /**
-     * `PUT /todo/{id}/unlink` — unlinkToTodo.
-     *
      * @param array<string, mixed> $payload
      */
     public function unlink(string $id, array $payload): Response
@@ -170,8 +147,6 @@ final readonly class Todo
     }
 
     /**
-     * `PUT /todo/{id}/status` — setTodoStatus.
-     *
      * @param array<string, mixed> $payload
      */
     public function setStatus(string $id, array $payload): Response

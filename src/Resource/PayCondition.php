@@ -20,9 +20,6 @@ final readonly class PayCondition
     ) {
     }
 
-    /**
-     * `GET /setting/payCondition` — getPayConditions.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -41,9 +38,6 @@ final readonly class PayCondition
         return ListResponse::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /setting/payCondition/{id}` — getPayCondition.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'PayCondition id must not be empty.');
@@ -57,8 +51,6 @@ final readonly class PayCondition
     }
 
     /**
-     * `POST /setting/payCondition/` — createPayCondition.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -72,11 +64,6 @@ final readonly class PayCondition
     }
 
     /**
-     * `PUT /setting/payCondition/` — updatePayCondition.
-     *
-     * Note: the OpenAPI spec routes PUT without an id segment; callers supply
-     * the target id inside the payload.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(array $payload): Response

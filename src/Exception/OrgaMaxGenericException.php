@@ -6,10 +6,6 @@ namespace BytesCommerce\Orgamax\Exception;
 
 use Throwable;
 
-/**
- * Concrete fallback for API error responses that don't map to a more specific
- * exception type (e.g. 4xx codes outside 401/404/422/429).
- */
 final class OrgaMaxGenericException extends OrgaMaxException
 {
     /**

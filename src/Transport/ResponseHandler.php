@@ -19,10 +19,6 @@ final readonly class ResponseHandler
     }
 
     /**
-     * @param bool $expectBody Whether the caller expects a JSON body in the
-     *                         response. Used as a soft signal for endpoints
-     *                         such as DELETE that return 204 No Content.
-     *
      * @throws OrgaMaxException
      * @throws TransportException
      */

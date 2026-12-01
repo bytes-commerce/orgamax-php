@@ -18,9 +18,6 @@ final readonly class Setting
     ) {
     }
 
-    /**
-     * `GET /setting/account` — getAccountSetting.
-     */
     public function account(): Response
     {
         $response = $this->responseHandler->send(
@@ -31,9 +28,6 @@ final readonly class Setting
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /setting/miscellaneous` — articleSettings.
-     */
     public function miscellaneous(): Response
     {
         $response = $this->responseHandler->send(

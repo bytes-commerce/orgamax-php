@@ -41,12 +41,14 @@ final class OrgaMaxAuthenticatorTest extends TestCase
 
         $sent = $client->sentRequests[0];
         self::assertSame('POST', $sent->getMethod());
+        self::assertSame('https://api.orgamax.de/openapi/auth/token', (string) $sent->getUri());
         self::assertSame('/openapi/auth/token', $sent->getUri()->getPath());
         self::assertSame(
             'Basic ' . base64_encode('my-key:my-secret'),
             $sent->getHeaderLine('Authorization'),
         );
-        self::assertStringContainsString('"ownershipId":"ownership-42"', (string) $sent->getBody());
+        self::assertSame('application/json', $sent->getHeaderLine('Content-Type'));
+        self::assertSame('{"ownershipId":"ownership-42"}', (string) $sent->getBody());
     }
 
     public function testExchangeOwnershipIdThrowsOnNon2xx(): void

@@ -18,9 +18,6 @@ final readonly class Tag
     ) {
     }
 
-    /**
-     * `GET /tags` — gettags.
-     */
     public function list(): Response
     {
         $response = $this->responseHandler->send(

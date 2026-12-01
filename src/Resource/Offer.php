@@ -21,9 +21,6 @@ final readonly class Offer
     ) {
     }
 
-    /**
-     * `GET /offer/document/{id}` — getofferDocument.
-     */
     public function downloadDocument(string $id): BinaryResponse
     {
         Assert::stringNotEmpty($id, 'Offer id must not be empty.');
@@ -36,9 +33,6 @@ final readonly class Offer
         return BinaryResponse::fromPsrResponse($response);
     }
 
-    /**
-     * `GET /offer/{id}` — getOffer.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Offer id must not be empty.');
@@ -51,9 +45,6 @@ final readonly class Offer
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /offer` — getOffers.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [

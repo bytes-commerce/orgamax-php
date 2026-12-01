@@ -11,24 +11,6 @@ use BytesCommerce\Orgamax\Exception\TransportException;
 use Closure;
 use Throwable;
 
-/**
- * Re-runs a callable on transient failures with exponential backoff.
- *
- * Retries on:
- *  - {@see RateLimitException} (honours `Retry-After` when present)
- *  - {@see TransportException} (network blip)
- *  - {@see ServerException} (5xx)
- *  - {@see AuthenticationException} (after invalidating the bearer token so
- *    the next attempt re-mints a fresh one)
- *
- * Other {@see \BytesCommerce\Orgamax\Exception\OrgaMaxException} subclasses
- * (4xx other than the above) are not retried - they indicate a request
- * problem that re-sending will not fix.
- *
- * Sleep is implemented with `usleep()`; for a production retry loop that
- * survives Swoole / Fibers / amphp, wrap your own scheduler around
- * {@see self::computeDelay()}.
- */
 final readonly class RetryHandler
 {
     public function __construct(
@@ -38,9 +20,6 @@ final readonly class RetryHandler
     ) {
     }
 
-    /**
-     * Sensible defaults: 3 attempts, 200ms base delay, capped at 5s.
-     */
     public static function default(): self
     {
         return new self(maxAttempts: 3, baseDelayMs: 200, maxDelayMs: 5_000);
@@ -73,10 +52,6 @@ final readonly class RetryHandler
         }
     }
 
-    /**
-     * Compute the backoff (in ms) for the given attempt number (1-based).
-     * Public so callers can wrap their own scheduler.
-     */
     public function computeDelay(int $attempt): int
     {
         $delay = $this->baseDelayMs * (2 ** ($attempt - 1));

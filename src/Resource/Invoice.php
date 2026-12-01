@@ -22,8 +22,6 @@ final readonly class Invoice
     }
 
     /**
-     * `POST /invoice/{id}/payment` — addPayment.
-     *
      * @param array<string, mixed> $payload
      */
     public function addPayment(string $id, array $payload): Response
@@ -38,9 +36,6 @@ final readonly class Invoice
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /invoice/document/{id}` — getinvoiceDocument.
-     */
     public function downloadDocument(string $id): BinaryResponse
     {
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
@@ -53,9 +48,6 @@ final readonly class Invoice
         return BinaryResponse::fromPsrResponse($response);
     }
 
-    /**
-     * `GET /invoice/{id}/download` — download File (deprecated, prefer {@see self::downloadDocument()}).
-     */
     public function download(string $id): BinaryResponse
     {
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
@@ -68,9 +60,6 @@ final readonly class Invoice
         return BinaryResponse::fromPsrResponse($response);
     }
 
-    /**
-     * `GET /invoice/{id}` — getInvoice.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
@@ -83,9 +72,6 @@ final readonly class Invoice
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /invoice` — getInvoices.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -104,9 +90,6 @@ final readonly class Invoice
         return ListResponse::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `PUT /invoice/{id}/lock` — lockInvoice.
-     */
     public function lock(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
@@ -120,8 +103,6 @@ final readonly class Invoice
     }
 
     /**
-     * `POST /invoice/{id}/send` — sendInvoice.
-     *
      * @param array<string, mixed> $payload
      */
     public function send(string $id, array $payload = []): Response

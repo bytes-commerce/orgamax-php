@@ -12,24 +12,6 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\SimpleCache\CacheInterface;
 use Webmozart\Assert\Assert;
 
-/**
- * Fluent builder for {@see OrgaMaxClient}.
- *
- * Pass auth parameters once via `withApiKey()` / `withApiSecret()` /
- * `withOwnershipId()`, optionally override transport / cache / token via the
- * other `with*()` methods, then call {@see self::build()} (or
- * {@see self::toConfig()} if you want to share an immutable config).
- *
- *     $client = OrgaMaxClientBuilder::create()
- *         ->withApiKey(getenv('ORGAMAX_API_KEY'))
- *         ->withApiSecret(getenv('ORGAMAX_API_SECRET'))
- *         ->withOwnershipId(getenv('ORGAMAX_OWNERSHIP_ID'))
- *         ->build();
- *
- * The builder is **not** immutable — each `with*()` mutates and returns
- * `$this`. That is intentional: builders are throwaway and never shared.
- * Use {@see OrgaMaxConfig} when you need to pass config around.
- */
 final class OrgaMaxClientBuilder
 {
     private string $apiKey = '';
@@ -112,10 +94,6 @@ final class OrgaMaxClientBuilder
         return $this;
     }
 
-    /**
-     * Inject a custom PSR-16 cache. By default the client uses
-     * {@see \BytesCommerce\Orgamax\Auth\InMemoryTokenCache}.
-     */
     public function withTokenCache(CacheInterface $tokenCache): self
     {
         $this->tokenCache = $tokenCache;
@@ -125,11 +103,6 @@ final class OrgaMaxClientBuilder
         return $this;
     }
 
-    /**
-     * Inject a fully custom {@see OrgaMaxTokenProvider}. Wins over
-     * `withTokenCache()` — useful for static tokens, secrets-manager backed
-     * providers, etc.
-     */
     public function withTokenProvider(OrgaMaxTokenProvider $tokenProvider): self
     {
         $this->tokenProvider = $tokenProvider;
@@ -137,17 +110,11 @@ final class OrgaMaxClientBuilder
         return $this;
     }
 
-    /**
-     * Shortcut for `withTokenProvider(new StaticTokenProvider($bearerToken))`.
-     */
     public function withStaticToken(string $bearerToken): self
     {
         return $this->withTokenProvider(new StaticTokenProvider($bearerToken));
     }
 
-    /**
-     * Freeze the builder state into an immutable {@see OrgaMaxConfig}.
-     */
     public function toConfig(): OrgaMaxConfig
     {
         $this->assertRequired();
@@ -165,9 +132,6 @@ final class OrgaMaxClientBuilder
         );
     }
 
-    /**
-     * Build the configured {@see OrgaMaxClient}. All required fields must be set.
-     */
     public function build(): OrgaMaxClient
     {
         return OrgaMaxClient::fromConfig($this->toConfig());

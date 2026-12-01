@@ -18,9 +18,6 @@ final readonly class Bookkeeping
     ) {
     }
 
-    /**
-     * `GET /bookkeeping/getchartofaccounts` — bookkeeping (chart of accounts).
-     */
     public function chartOfAccounts(): Response
     {
         $response = $this->responseHandler->send(

@@ -21,8 +21,6 @@ final readonly class Supplier
     }
 
     /**
-     * `POST /supplier` — postSuppliers.
-     *
      * @param array<string, mixed> $payload
      */
     public function create(array $payload): Response
@@ -36,13 +34,6 @@ final readonly class Supplier
     }
 
     /**
-     * Create-or-update a supplier in a single call.
-     *
-     * - When `$id` is an empty string (the default), the request becomes
-     *   `POST /supplier` (create).
-     * - When `$id` is supplied, the request becomes `PUT /supplier/{id}`
-     *   (update).
-     *
      * @param array<string, mixed> $payload
      */
     public function upsert(array $payload, string $id = ''): Response
@@ -54,9 +45,6 @@ final readonly class Supplier
         return $this->create($payload);
     }
 
-    /**
-     * `GET /supplier` — getSuppliers.
-     */
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
         $query = [
@@ -75,9 +63,6 @@ final readonly class Supplier
         return ListResponse::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `DELETE /supplier/{id}` — deleteSupplier.
-     */
     public function delete(string $id): void
     {
         Assert::stringNotEmpty($id, 'Supplier id must not be empty.');
@@ -89,8 +74,6 @@ final readonly class Supplier
     }
 
     /**
-     * `PUT /supplier/{id}` — putSupplier.
-     *
      * @param array<string, mixed> $payload
      */
     public function update(string $id, array $payload): Response
@@ -105,9 +88,6 @@ final readonly class Supplier
         return Response::fromArray($this->jsonCodec->decode($response));
     }
 
-    /**
-     * `GET /supplier/{id}` — getSupplier.
-     */
     public function get(string $id): Response
     {
         Assert::stringNotEmpty($id, 'Supplier id must not be empty.');

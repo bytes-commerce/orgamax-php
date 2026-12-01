@@ -10,8 +10,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
 /**
- * Fake response with a body — extends FakeResponse and overrides the body.
- *
  * @phpstan-ignore-next-line ergebnis.noConstructorParameterWithDefaultValue
  * @phpstan-ignore-next-line ergebnis.noParameterWithNullableTypeDeclaration
  */

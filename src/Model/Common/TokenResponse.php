@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace BytesCommerce\Orgamax\Model\Common;
 
-/**
- * Result of `POST /auth/token`.
- *
- * `bearerToken` is the JWT to send as `Authorization: Bearer …` on subsequent calls.
- * `expiresAt` is an absolute UNIX timestamp derived from `expires_in`.
- */
 final readonly class TokenResponse
 {
     public function __construct(

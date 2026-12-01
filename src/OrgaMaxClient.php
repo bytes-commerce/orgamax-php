@@ -38,29 +38,8 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\SimpleCache\CacheInterface;
 use Webmozart\Assert\Assert;
 
-/**
- * Top-level facade: constructs all resources and wires authentication.
- *
- * Three entry points, ordered by verbosity / control:
- *
- *   1. {@see self::builder()}   - fluent builder (recommended for app code)
- *   2. {@see self::create()}    - named-arg factory for simple setups
- *   3. {@see self::fromConfig()} - immutable config DTO; ideal for DI containers
- *
- * The 8-arg public constructor is also kept for callers that already have
- * pre-built transport / auth dependencies and want full control.
- *
- * Resources are exposed via plural accessor methods (`articles()`,
- * `customers()`, ...). These are the only public way to reach a resource -
- * there is no parallel property surface.
- */
 final readonly class OrgaMaxClient
 {
-    /**
-     * Default page size used by every resource's `list()` method when the
-     * caller does not pass one. The OpenAPI does not publish a hard limit,
-     * so 50 is a comfortable middle ground.
-     */
     public const int DEFAULT_PAGE_SIZE = 50;
 
     private OrgaMaxAuthenticator $authenticator;
@@ -105,29 +84,11 @@ final readonly class OrgaMaxClient
         $this->jsonCodec = new JsonCodec();
     }
 
-    /**
-     * Shortcut into {@see OrgaMaxClientBuilder::create()}.
-     *
-     *     $client = OrgaMaxClient::builder()
-     *         ->withApiKey('...')
-     *         ->withApiSecret('...')
-     *         ->withOwnershipId('...')
-     *         ->build();
-     */
     public static function builder(): OrgaMaxClientBuilder
     {
         return OrgaMaxClientBuilder::create();
     }
 
-    /**
-     * Build a client from an immutable {@see OrgaMaxConfig}. The single code
-     * path used by all other factories.
-     *
-     * Any `null` field on the config is resolved to a sensible default:
-     *  - `httpClient` / `requestFactory` / `streamFactory` -> php-http/discovery
-     *  - `tokenCache` -> {@see InMemoryTokenCache}
-     *  - `tokenProvider` -> {@see CachedTokenProvider::withDefaultTtl()}
-     */
     public static function fromConfig(OrgaMaxConfig $config): self
     {
         $httpClient = $config->httpClient ?? Psr18ClientDiscovery::find();
@@ -161,18 +122,6 @@ final readonly class OrgaMaxClient
         );
     }
 
-    /**
-     * Convenience factory - discovers PSR-18 / PSR-17 implementations and uses
-     * an {@see InMemoryTokenCache} for token storage.
-     *
-     * Typical setup:
-     *
-     *     $client = OrgaMaxClient::create(
-     *         apiKey: '...',
-     *         apiSecret: '...',
-     *         ownershipId: '12345',
-     *     );
-     */
     public static function create(
         string $apiKey,
         string $apiSecret,
@@ -184,10 +133,6 @@ final readonly class OrgaMaxClient
         );
     }
 
-    /**
-     * Convenience factory - discovers PSR-18 / PSR-17 implementations and uses
-     * the supplied PSR-16 cache (Redis, filesystem, etc.) for token storage.
-     */
     public static function createWithCache(
         string $apiKey,
         string $apiSecret,
@@ -201,8 +146,6 @@ final readonly class OrgaMaxClient
                 ->withTokenCache($tokenCache),
         );
     }
-
-    // --- plural accessor methods (the only public way to reach a resource) --
 
     public function articles(): Article
     {
@@ -284,32 +227,12 @@ final readonly class OrgaMaxClient
         return new User($this->requestBuilder, $this->responseHandler, $this->jsonCodec);
     }
 
-    /**
-     * Direct access to the underlying authenticator for power users (e.g.
-     * issuing ad-hoc tokens, exchanging an ownership-id for a raw bearer
-     * token out of band).
-     */
     public function authenticator(): OrgaMaxAuthenticator
     {
         return $this->authenticator;
     }
 
     /**
-     * Walk every page of a list endpoint and yield each item as it arrives.
-     *
-     * Pass any callable that accepts `(int $limit, int $offset)` and returns
-     * a {@see ListResponse} - usually a closure over a resource's `list()`
-     * method. Iteration stops when the server signals it has no more rows
-     * (either `items` is shorter than the requested page, or the running
-     * offset reaches the reported `total`).
-     *
-     *     foreach ($client->paginate(
-     *         fn (int $l, int $o) => $client->customers()->list(limit: $l, offset: $o),
-     *         pageSize: 100,
-     *     ) as $customer) {
-     *         // ...
-     *     }
-     *
      * @param callable(int, int): ListResponse $listCall
      *
      * @return Generator<int, array<string, mixed>, void, void>

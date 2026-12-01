@@ -7,15 +7,6 @@ namespace BytesCommerce\Orgamax\Util;
 use BytesCommerce\Orgamax\Model\Common\ListResponse;
 use Generator;
 
-/**
- * Walks every page of a list endpoint and yields each item as it arrives.
- *
- * Accepts any callable that returns a {@see ListResponse} for a given
- * `(limit, offset)` pair. Iteration stops when:
- *  - the page returns fewer items than the requested page size (the server
- *    has no more rows), or
- *  - the running offset reaches the reported `total`.
- */
 final class Pagination
 {
     /**

@@ -10,8 +10,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 
 /**
- * Minimal PSR-7 Response implementation for tests — no external PSR-7 library needed.
- *
  * @phpstan-ignore-next-line ergebnis.noConstructorParameterWithDefaultValue
  * @phpstan-ignore-next-line ergebnis.noParameterWithNullableTypeDeclaration
  */

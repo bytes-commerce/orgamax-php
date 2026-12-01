@@ -58,7 +58,6 @@ final class CachedTokenProviderTest extends TestCase
             baseUrl: 'https://api.orgamax.de/openapi',
         );
 
-        // Only one enqueued response — second call MUST hit cache, not network.
         $client->enqueue(new FakeResponseWithBody(200, json_encode([
             'token' => 'cached-jwt',
             'expires_in' => 86400,

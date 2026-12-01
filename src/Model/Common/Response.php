@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace BytesCommerce\Orgamax\Model\Common;
 
-/**
- * Generic OrgaMax envelope `{ "data": ..., "meta": {...} }`.
- *
- * Most endpoints return this shape. `data` is intentionally untyped because
- * each resource surfaces a different record (article, customer, invoice, ...).
- * Use {@see self::first()} when the API returns a single-item list, or access
- * `data` directly when it is an associative record.
- */
 final readonly class Response
 {
     /**
