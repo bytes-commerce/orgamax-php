@@ -43,7 +43,7 @@ final readonly class RetryHandler
                 $delayMs = $e->hasRetryAfter()
                     ? $e->retryAfter() * 1_000
                     : $this->computeDelay($attempt);
-            } catch (AuthenticationException|TransportException | ServerException $e) {
+            } catch (AuthenticationException|TransportException|ServerException $e) {
                 $this->throwIfExhausted($e, ++$attempt);
                 $delayMs = $this->computeDelay($attempt);
             }

@@ -41,7 +41,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPost('/todo/' . $id . '/message', $payload),
+            $this->requestBuilder->buildPost('/todo/'.$id.'/message', $payload),
             expectBody: true,
         );
 
@@ -53,7 +53,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/todo/' . $id),
+            $this->requestBuilder->buildDelete('/todo/'.$id),
             expectBody: false,
         );
     }
@@ -63,7 +63,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/todo/' . $id, []),
+            $this->requestBuilder->buildGet('/todo/'.$id, []),
             expectBody: true,
         );
 
@@ -78,7 +78,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/todo/' . $id, $payload),
+            $this->requestBuilder->buildPut('/todo/'.$id, $payload),
             expectBody: true,
         );
 
@@ -93,7 +93,7 @@ final readonly class Todo
         Assert::stringNotEmpty($messageId, 'Message id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildPost('/todo/message/' . $messageId, $payload),
+            $this->requestBuilder->buildPost('/todo/message/'.$messageId, $payload),
             expectBody: false,
         );
     }
@@ -124,7 +124,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/todo/' . $id . '/link', $payload),
+            $this->requestBuilder->buildPut('/todo/'.$id.'/link', $payload),
             expectBody: true,
         );
 
@@ -139,7 +139,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/todo/' . $id . '/unlink', $payload),
+            $this->requestBuilder->buildPut('/todo/'.$id.'/unlink', $payload),
             expectBody: true,
         );
 
@@ -154,7 +154,7 @@ final readonly class Todo
         Assert::stringNotEmpty($id, 'Todo id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/todo/' . $id . '/status', $payload),
+            $this->requestBuilder->buildPut('/todo/'.$id.'/status', $payload),
             expectBody: true,
         );
 

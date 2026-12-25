@@ -26,7 +26,7 @@ final readonly class File
         Assert::stringNotEmpty($id, 'File id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/file/' . $id . '/analyze', []),
+            $this->requestBuilder->buildGet('/file/'.$id.'/analyze', []),
             expectBody: true,
         );
 
@@ -38,7 +38,7 @@ final readonly class File
         Assert::stringNotEmpty($id, 'File id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/file/' . $id),
+            $this->requestBuilder->buildDelete('/file/'.$id),
             expectBody: false,
         );
     }
@@ -48,7 +48,7 @@ final readonly class File
         Assert::stringNotEmpty($id, 'File id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/file/' . $id, []),
+            $this->requestBuilder->buildGet('/file/'.$id, []),
             expectBody: false,
         );
 
@@ -63,7 +63,7 @@ final readonly class File
         Assert::stringNotEmpty($id, 'File id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/file/' . $id . '/meta', $payload),
+            $this->requestBuilder->buildPut('/file/'.$id.'/meta', $payload),
             expectBody: true,
         );
 
@@ -75,7 +75,7 @@ final readonly class File
         Assert::stringNotEmpty($id, 'File id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/file/' . $id . '/meta', []),
+            $this->requestBuilder->buildGet('/file/'.$id.'/meta', []),
             expectBody: true,
         );
 

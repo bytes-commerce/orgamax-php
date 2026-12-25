@@ -124,7 +124,7 @@ abstract class OrgaMaxException extends RuntimeException
     }
 
     /**
-     * @param array<int|string, array<int, string>> $headers
+     * @param array<int|string, array<int|string, string>> $headers
      *
      * @return array<string, string>
      */

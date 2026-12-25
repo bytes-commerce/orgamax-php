@@ -43,7 +43,7 @@ final readonly class PayCondition
         Assert::stringNotEmpty($id, 'PayCondition id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/setting/payCondition/' . $id, []),
+            $this->requestBuilder->buildGet('/setting/payCondition/'.$id, []),
             expectBody: true,
         );
 

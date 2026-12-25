@@ -29,7 +29,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPost('/invoice/' . $id . '/payment', $payload),
+            $this->requestBuilder->buildPost('/invoice/'.$id.'/payment', $payload),
             expectBody: true,
         );
 
@@ -41,7 +41,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/invoice/document/' . $id, []),
+            $this->requestBuilder->buildGet('/invoice/document/'.$id, []),
             expectBody: false,
         );
 
@@ -53,7 +53,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/invoice/' . $id . '/download', []),
+            $this->requestBuilder->buildGet('/invoice/'.$id.'/download', []),
             expectBody: false,
         );
 
@@ -65,7 +65,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/invoice/' . $id, []),
+            $this->requestBuilder->buildGet('/invoice/'.$id, []),
             expectBody: true,
         );
 
@@ -95,7 +95,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/invoice/' . $id . '/lock', []),
+            $this->requestBuilder->buildPut('/invoice/'.$id.'/lock', []),
             expectBody: true,
         );
 
@@ -110,7 +110,7 @@ final readonly class Invoice
         Assert::stringNotEmpty($id, 'Invoice id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPost('/invoice/' . $id . '/send', $payload),
+            $this->requestBuilder->buildPost('/invoice/'.$id.'/send', $payload),
             expectBody: true,
         );
 

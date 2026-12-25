@@ -68,7 +68,7 @@ final readonly class Article
         Assert::stringNotEmpty($id, 'Article id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/article/' . $id, []),
+            $this->requestBuilder->buildGet('/article/'.$id, []),
             expectBody: true,
         );
 
@@ -83,7 +83,7 @@ final readonly class Article
         Assert::stringNotEmpty($id, 'Article id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/article/' . $id, $payload),
+            $this->requestBuilder->buildPut('/article/'.$id, $payload),
             expectBody: true,
         );
 
@@ -95,7 +95,7 @@ final readonly class Article
         Assert::stringNotEmpty($id, 'Article id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/article/' . $id),
+            $this->requestBuilder->buildDelete('/article/'.$id),
             expectBody: false,
         );
     }
