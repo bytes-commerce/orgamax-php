@@ -44,7 +44,7 @@ final class OrgaMaxAuthenticatorTest extends TestCase
         self::assertSame('https://api.orgamax.de/openapi/auth/token', (string) $sent->getUri());
         self::assertSame('/openapi/auth/token', $sent->getUri()->getPath());
         self::assertSame(
-            'Basic ' . base64_encode('my-key:my-secret'),
+            'Basic '.base64_encode('my-key:my-secret'),
             $sent->getHeaderLine('Authorization'),
         );
         self::assertSame('application/json', $sent->getHeaderLine('Content-Type'));

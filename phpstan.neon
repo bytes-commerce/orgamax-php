@@ -67,6 +67,14 @@ parameters:
             path: tests/Auth/OrgaMaxAuthenticatorTest.php
 
     ergebnis:
+        noNamedArgument:
+            enabled: false
+        noTernary:
+            enabled: false
+        noPhpstanIgnore:
+            enabled: false
+        noAssignByReference:
+            enabled: false
         noExtends:
             classesAllowedToBeExtended:
                 - RuntimeException

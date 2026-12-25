@@ -38,7 +38,7 @@ final readonly class Expense
         Assert::stringNotEmpty($id, 'Expense id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/expense/' . $id),
+            $this->requestBuilder->buildDelete('/expense/'.$id),
             expectBody: false,
         );
     }
@@ -48,7 +48,7 @@ final readonly class Expense
         Assert::stringNotEmpty($id, 'Expense id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/expense/' . $id, []),
+            $this->requestBuilder->buildGet('/expense/'.$id, []),
             expectBody: true,
         );
 
@@ -63,7 +63,7 @@ final readonly class Expense
         Assert::stringNotEmpty($id, 'Expense id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/expense/' . $id, $payload),
+            $this->requestBuilder->buildPut('/expense/'.$id, $payload),
             expectBody: true,
         );
 
@@ -75,7 +75,7 @@ final readonly class Expense
         Assert::stringNotEmpty($receiptId, 'Receipt id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/expense/receipt/' . $receiptId),
+            $this->requestBuilder->buildDelete('/expense/receipt/'.$receiptId),
             expectBody: false,
         );
     }

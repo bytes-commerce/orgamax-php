@@ -48,7 +48,7 @@ final class TagTest extends TestCase
         ], \JSON_THROW_ON_ERROR)));
         $result = $tags->list();
 
-        self::assertNotNull($result->first());
+        self::assertNotEmpty($result->first());
 
         $sent = $client->sentRequests[0];
         self::assertSame('GET', $sent->getMethod());

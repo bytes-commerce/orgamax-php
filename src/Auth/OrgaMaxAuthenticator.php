@@ -37,10 +37,10 @@ final readonly class OrgaMaxAuthenticator
             'ownershipId' => $ownershipId,
         ], \JSON_THROW_ON_ERROR);
         $request = $this->requestFactory
-            ->createRequest('POST', $this->baseUrl . '/auth/token')
+            ->createRequest('POST', $this->baseUrl.'/auth/token')
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/json')
-            ->withHeader('Authorization', 'Basic ' . base64_encode($this->apiKey . ':' . $this->apiSecret))
+            ->withHeader('Authorization', 'Basic '.base64_encode($this->apiKey.':'.$this->apiSecret))
             ->withBody($this->streamFactory->createStream($json));
 
         try {

@@ -58,7 +58,7 @@ final class BookkeepingTest extends TestCase
 
         $result = $this->bookkeeping->chartOfAccounts();
 
-        self::assertNotNull($result->first());
+        self::assertNotEmpty($result->first());
 
         $sent = $this->client->sentRequests[0];
         self::assertSame('GET', $sent->getMethod());

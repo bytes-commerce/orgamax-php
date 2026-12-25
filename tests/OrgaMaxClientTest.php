@@ -124,7 +124,8 @@ final class OrgaMaxClientTest extends TestCase
 
         $ids = [];
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
+            fn (int $limit, int $offset): ListResponse => $client->users()
+                ->list(limit: $limit, offset: $offset),
             pageSize: 2,
         ) as $row) {
             $ids[] = $row['id'];
@@ -149,7 +150,8 @@ final class OrgaMaxClientTest extends TestCase
 
         $count = 0;
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
+            fn (int $limit, int $offset): ListResponse => $client->users()
+                ->list(limit: $limit, offset: $offset),
         ) as $row) {
             $count++;
         }
@@ -199,7 +201,8 @@ final class OrgaMaxClientTest extends TestCase
 
         $ids = [];
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
+            fn (int $limit, int $offset): ListResponse => $client->users()
+                ->list(limit: $limit, offset: $offset),
             pageSize: 2,
         ) as $row) {
             $ids[] = $row['id'];

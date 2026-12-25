@@ -8,6 +8,7 @@ use BytesCommerce\Orgamax\Auth\InMemoryTokenCache;
 use BytesCommerce\Orgamax\OrgaMaxClient;
 use BytesCommerce\Orgamax\OrgaMaxClientBuilder;
 use BytesCommerce\Orgamax\OrgaMaxConfig;
+use BytesCommerce\Orgamax\Resource\Article;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -45,7 +46,7 @@ final class OrgaMaxClientBuilderTest extends TestCase
             ->build();
 
         self::assertInstanceOf(OrgaMaxClient::class, $client);
-        self::assertNotNull($client->articles());
+        self::assertInstanceOf(Article::class, $client->articles());
     }
 
     public function testBuildWithStaticToken(): void

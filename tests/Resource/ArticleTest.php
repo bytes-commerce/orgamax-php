@@ -66,7 +66,7 @@ final class ArticleTest extends TestCase
             ],
         ]);
 
-        self::assertNotNull($result->first());
+        self::assertNotEmpty($result->first());
         self::assertCount(1, $this->client->sentRequests);
         $sent = $this->client->sentRequests[0];
         self::assertSame('POST', $sent->getMethod());

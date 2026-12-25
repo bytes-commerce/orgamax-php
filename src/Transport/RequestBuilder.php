@@ -42,7 +42,7 @@ final readonly class RequestBuilder
     public function buildPost(string $path, array $body): RequestInterface
     {
         $request = $this->requestFactory
-            ->createRequest('POST', $this->baseUrl . $path)
+            ->createRequest('POST', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/json');
 
@@ -58,7 +58,7 @@ final readonly class RequestBuilder
     public function buildPut(string $path, array $body): RequestInterface
     {
         $request = $this->requestFactory
-            ->createRequest('PUT', $this->baseUrl . $path)
+            ->createRequest('PUT', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/json');
 
@@ -71,7 +71,7 @@ final readonly class RequestBuilder
     public function buildDelete(string $path): RequestInterface
     {
         $request = $this->requestFactory
-            ->createRequest('DELETE', $this->baseUrl . $path)
+            ->createRequest('DELETE', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json');
 
         return $this->withBearer($request);
@@ -93,7 +93,7 @@ final readonly class RequestBuilder
     {
         $token = $this->tokenProvider->bearerToken();
 
-        return $request->withHeader('Authorization', 'Bearer ' . $token);
+        return $request->withHeader('Authorization', 'Bearer '.$token);
     }
 
     /**
@@ -101,7 +101,7 @@ final readonly class RequestBuilder
      */
     private function urlWithQuery(string $path, array $query): string
     {
-        $url = $this->baseUrl . $path;
+        $url = $this->baseUrl.$path;
         if ($query === []) {
             return $url;
         }
@@ -118,6 +118,6 @@ final readonly class RequestBuilder
             return $url;
         }
 
-        return $url . '?' . http_build_query($filtered, '', '&', \PHP_QUERY_RFC3986);
+        return $url.'?'.http_build_query($filtered, '', '&', \PHP_QUERY_RFC3986);
     }
 }

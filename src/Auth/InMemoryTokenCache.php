@@ -69,9 +69,7 @@ final class InMemoryTokenCache implements CacheInterface
     }
 
     /**
-     * @phpstan-ignore-next-line Contravariant — see PSR-16 signature. PHPDoc
-     *
-     * @param iterable<int|string, mixed> $values
+     * @param iterable<mixed, mixed> $values
      */
     #[Override]
     public function setMultiple(iterable $values, DateInterval|int|null $ttl = null): bool
@@ -80,8 +78,10 @@ final class InMemoryTokenCache implements CacheInterface
          * @var mixed $value
          */
         foreach ($values as $key => $value) {
-            $stringKey = is_string($key) ? $key : (string) $key;
-            $this->values[$stringKey] = $value;
+            if (! is_string($key) && ! is_int($key)) {
+                continue;
+            }
+            $this->values[(string) $key] = $value;
         }
 
         return true;

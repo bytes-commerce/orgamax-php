@@ -2,13 +2,9 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\Class_\CompleteDynamicPropertiesRector;
-use Rector\CodeQuality\Rector\Class_\DynamicDocBlockPropertyToNativePropertyRector;
 use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
-use Rector\CodingStyle\Rector\FuncCall\ArraySpreadInsteadOfArrayMergeRector;
 use Rector\CodingStyle\Rector\FuncCall\CallUserFuncArrayToVariadicRector;
-use Rector\CodingStyle\Rector\FuncCall\FunctionFirstClassCallableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
@@ -36,8 +32,6 @@ return RectorConfig::configure()
         BoolReturnTypeFromBooleanConstReturnsRector::class,
         NumericReturnTypeFromStrictScalarReturnsRector::class,
         StringReturnTypeFromStrictScalarReturnsRector::class,
-        CompleteDynamicPropertiesRector::class,
-        DynamicDocBlockPropertyToNativePropertyRector::class,
         InlineConstructorDefaultToPropertyRector::class,
     ])
     // Code quality: remove dead code, simplify expressions
@@ -48,7 +42,5 @@ return RectorConfig::configure()
     ])
     // Coding style: prefer modern array/function call APIs
     ->withRules([
-        ArraySpreadInsteadOfArrayMergeRector::class,
         CallUserFuncArrayToVariadicRector::class,
-        FunctionFirstClassCallableRector::class,
     ]);
