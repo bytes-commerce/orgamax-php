@@ -22,9 +22,9 @@ return RectorConfig::configure()
     ])
     ->withImportNames(removeUnusedImports: true)
     ->withTypeCoverageLevel(0)
-    // PHP 8.3 features: constructor property promotion, readonly, override attribute
+
     ->withPhpSets(php83: true)
-    // Type-safety improvements: explicit return/param types, typed properties
+
     ->withRules([
         AddParamTypeDeclarationRector::class,
         AddReturnTypeDeclarationRector::class,
@@ -34,13 +34,13 @@ return RectorConfig::configure()
         StringReturnTypeFromStrictScalarReturnsRector::class,
         InlineConstructorDefaultToPropertyRector::class,
     ])
-    // Code quality: remove dead code, simplify expressions
+
     ->withRules([
         RemoveEmptyClassMethodRector::class,
         RemoveUnusedPrivateMethodRector::class,
         SimplifyUselessVariableRector::class,
     ])
-    // Coding style: prefer modern array/function call APIs
+
     ->withRules([
         CallUserFuncArrayToVariadicRector::class,
     ]);
