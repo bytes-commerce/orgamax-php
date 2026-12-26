@@ -119,7 +119,7 @@ final class CachedTokenProviderTest extends TestCase
         self::assertSame('static-jwt', $provider->bearerToken());
         $provider->update('rotated-jwt');
         self::assertSame('rotated-jwt', $provider->bearerToken());
-        $provider->invalidate(); // no-op for static
+        $provider->invalidate();
         self::assertSame('rotated-jwt', $provider->bearerToken());
     }
 }

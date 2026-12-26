@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-/**
- * 04 - Articles and Suppliers
- *
- * Articles (the product catalogue) and suppliers (vendors) follow the
- * same create / update / upsert pattern. Demonstrates the `upsert()`
- * convenience that picks POST vs PUT based on the presence of an id.
- *
- * Run:  php examples/04-articles-suppliers.php
- */
+
+
+
+
+
+
+
+
+
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -22,7 +22,7 @@ $client = OrgaMaxClient::create(
     ownershipId: getenv('ORGAMAX_OWNERSHIP_ID') ?: 'demo-ownership',
 );
 
-// --- Create a new article ---------------------------------------------------
+
 $article = $client->articles()->create([
     'article' => [
         'title'      => 'Premium Widget',
@@ -35,8 +35,8 @@ $article = $client->articles()->create([
 $articleId = $article->first()['id'] ?? null;
 echo "Created article id={$articleId}\n";
 
-// --- Upsert: create-or-update the same article -----------------------------
-// Pass an id to overwrite, omit it to create. Same call, two outcomes.
+
+
 $client->articles()->upsert(
     payload: [
         'article' => [
@@ -48,7 +48,7 @@ $client->articles()->upsert(
 );
 echo "Updated article via upsert()\n";
 
-// --- Create a supplier -----------------------------------------------------
+
 $supplier = $client->suppliers()->create([
     'supplier' => [
         'name'           => 'ACME Wholesale',
@@ -59,13 +59,13 @@ $supplier = $client->suppliers()->create([
 $supplierId = $supplier->first()['id'] ?? null;
 echo "Created supplier id={$supplierId}\n";
 
-// --- Push a per-article setting (e.g. units, categories) -------------------
+
 $client->articles()->createSetting([
     'units'      => 'Stk., Liter, Karton',
     'categories' => 'Zubehoer, Ersatzteile',
 ]);
 echo "Article settings pushed\n";
 
-// --- Page through the catalogue --------------------------------------------
+
 $page = $client->articles()->list(limit: 100, offset: 0);
 echo sprintf("Catalogue: %d of %d articles on this page\n", count($page->items), $page->total);

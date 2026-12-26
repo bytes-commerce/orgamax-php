@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-/**
- * 02 - Customers: CRUD + upsert
- *
- * Demonstrates the full lifecycle on the Customer resource. The shape of
- * the request body mirrors the OrgaMax OpenAPI spec for `/customer/`.
- *
- * Run:  php examples/02-customers.php
- */
+
+
+
+
+
+
+
+
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -21,7 +21,7 @@ $client = OrgaMaxClient::create(
     ownershipId: getenv('ORGAMAX_OWNERSHIP_ID') ?: 'demo-ownership',
 );
 
-// --- 1. Create -------------------------------------------------------------
+
 $created = $client->customers()->create([
     'customer' => [
         'name'           => 'ACME GmbH',
@@ -39,24 +39,24 @@ $created = $client->customers()->create([
 $customerId = $created->first()['id'] ?? null;
 echo "Created customer id={$customerId}\n";
 
-// --- 2. Read ---------------------------------------------------------------
+
 $customer = $client->customers()->get($customerId);
 echo "Fetched: " . $customer->first()['name'] . "\n";
 
-// --- 3. Update (partial) ---------------------------------------------------
+
 $client->customers()->update($customerId, [
     'customer' => ['email' => 'neu@acme.example'],
 ]);
 echo "Updated email address\n";
 
-// --- 4. Upsert: pass an id to update, omit it to create -------------------
+
 $client->customers()->upsert(
     payload: ['customer' => ['name' => 'ACME GmbH']],
-    id: $customerId, // <-- omit to create instead
+    id: $customerId,
 );
 echo "Upsert (update) succeeded\n";
 
-// --- 5. List a page --------------------------------------------------------
+
 $page = $client->customers()->list(limit: 25, offset: 0);
 echo sprintf(
     "Page 1: %d of %d customers\n",

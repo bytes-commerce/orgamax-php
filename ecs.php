@@ -91,7 +91,7 @@ return ECSConfig::configure()
         common: true,
     )
     ->withRules([
-        // Basic formatting
+
         EncodingFixer::class,
         NonPrintableCharacterFixer::class,
         IndentationTypeFixer::class,
@@ -107,14 +107,14 @@ return ECSConfig::configure()
         NoLeadingNamespaceWhitespaceFixer::class,
         DeclareStrictTypesFixer::class,
 
-        // Casing
+
         LowercaseKeywordsFixer::class,
         LowercaseStaticReferenceFixer::class,
         LowercaseCastFixer::class,
         ShortScalarCastFixer::class,
         ConstantCaseFixer::class,
 
-        // Operators
+
         BinaryOperatorSpacesFixer::class,
         ConcatSpaceFixer::class,
         TernaryOperatorSpacesFixer::class,
@@ -125,12 +125,12 @@ return ECSConfig::configure()
         SpaceAfterSemicolonFixer::class,
         SingleQuoteFixer::class,
 
-        // Arrays
+
         ArraySyntaxFixer::class,
         ArrayListItemNewlineFixer::class,
         ArrayOpenerAndCloserNewlineFixer::class,
 
-        // Classes
+
         ClassDefinitionFixer::class,
         ClassAttributesSeparationFixer::class,
         NoBlankLinesAfterClassOpeningFixer::class,
@@ -139,13 +139,13 @@ return ECSConfig::configure()
         SingleClassElementPerStatementFixer::class,
         ProtectedToPrivateFixer::class,
 
-        // Imports
+
         OrderedImportsFixer::class,
         SingleImportPerStatementFixer::class,
         SingleLineAfterImportsFixer::class,
         NoUnusedImportsFixer::class,
 
-        // Braces / control structures
+
         BracesFixer::class,
         NoUselessElseFixer::class,
         NoSuperfluousElseifFixer::class,
@@ -154,19 +154,19 @@ return ECSConfig::configure()
         NoEmptyStatementFixer::class,
         CombineConsecutiveIssetsFixer::class,
 
-        // Functions
+
         FunctionTypehintSpaceFixer::class,
         MethodArgumentSpaceFixer::class,
         ReturnTypeDeclarationFixer::class,
 
-        // Language constructs
+
         DeclareEqualNormalizeFixer::class,
         DirConstantFixer::class,
         FunctionToConstantFixer::class,
         IsNullFixer::class,
         NativeConstantInvocationFixer::class,
 
-        // PHPDoc
+
         PhpdocAlignFixer::class,
         PhpdocIndentFixer::class,
         PhpdocNoAccessFixer::class,
@@ -183,7 +183,7 @@ return ECSConfig::configure()
         NoEmptyPhpdocFixer::class,
         GeneralPhpdocAnnotationRemoveFixer::class,
 
-        // PHPUnit
+
         PhpUnitDedicateAssertFixer::class,
         PhpUnitFqcnAnnotationFixer::class,
     ])
