@@ -27,7 +27,6 @@ final readonly class Expense
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/expense/', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -39,7 +38,6 @@ final readonly class Expense
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/expense/'.RequestBuilder::encodePathSegment($id)),
-            expectBody: false,
         );
     }
 
@@ -49,7 +47,6 @@ final readonly class Expense
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/expense/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -64,7 +61,6 @@ final readonly class Expense
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/expense/'.RequestBuilder::encodePathSegment($id), $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -76,12 +72,13 @@ final readonly class Expense
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/expense/receipt/'.RequestBuilder::encodePathSegment($receiptId)),
-            expectBody: false,
         );
     }
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -92,7 +89,6 @@ final readonly class Expense
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/expense', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));

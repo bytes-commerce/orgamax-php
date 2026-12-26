@@ -27,7 +27,6 @@ final readonly class Todo
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/todo/', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -42,7 +41,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/todo/'.RequestBuilder::encodePathSegment($id).'/message', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -54,7 +52,6 @@ final readonly class Todo
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/todo/'.RequestBuilder::encodePathSegment($id)),
-            expectBody: false,
         );
     }
 
@@ -64,7 +61,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/todo/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -79,7 +75,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/todo/'.RequestBuilder::encodePathSegment($id), $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -94,12 +89,13 @@ final readonly class Todo
 
         $this->responseHandler->send(
             $this->requestBuilder->buildPost('/todo/message/'.RequestBuilder::encodePathSegment($messageId), $payload),
-            expectBody: false,
         );
     }
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -110,7 +106,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/todo', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));
@@ -125,7 +120,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/todo/'.RequestBuilder::encodePathSegment($id).'/link', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -140,7 +134,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/todo/'.RequestBuilder::encodePathSegment($id).'/unlink', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -155,7 +148,6 @@ final readonly class Todo
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/todo/'.RequestBuilder::encodePathSegment($id).'/status', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

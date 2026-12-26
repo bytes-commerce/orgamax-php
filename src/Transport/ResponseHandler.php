@@ -22,7 +22,7 @@ final readonly class ResponseHandler
      * @throws OrgaMaxException
      * @throws TransportException
      */
-    public function send(RequestInterface $request, bool $expectBody = true): ResponseInterface
+    public function send(RequestInterface $request): ResponseInterface
     {
         try {
             $response = $this->httpClient->sendRequest($request);

@@ -11,12 +11,9 @@ use BytesCommerce\Orgamax\OrgaMaxConfig;
 use BytesCommerce\Orgamax\Resource\Article;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Webmozart\Assert\InvalidArgumentException;
 
-#[CoversClass(OrgaMaxClientBuilder::class)]
-#[CoversClass(OrgaMaxClient::class)]
 final class OrgaMaxClientBuilderTest extends TestCase
 {
     public function testBuilderReturnsFluentSelfOnEachCall(): void

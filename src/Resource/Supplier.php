@@ -27,7 +27,6 @@ final readonly class Supplier
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/supplier', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -47,6 +46,8 @@ final readonly class Supplier
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -57,7 +58,6 @@ final readonly class Supplier
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/supplier', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));
@@ -69,7 +69,6 @@ final readonly class Supplier
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/supplier/'.RequestBuilder::encodePathSegment($id)),
-            expectBody: false,
         );
     }
 
@@ -82,7 +81,6 @@ final readonly class Supplier
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/supplier/'.RequestBuilder::encodePathSegment($id), $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -94,7 +92,6 @@ final readonly class Supplier
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/supplier/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

@@ -9,11 +9,9 @@ use BytesCommerce\Orgamax\Exception\ServerException;
 use BytesCommerce\Orgamax\Exception\TransportException;
 use BytesCommerce\Orgamax\Exception\ValidationException;
 use BytesCommerce\Orgamax\Util\RetryHandler;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
-#[CoversClass(RetryHandler::class)]
 final class RetryHandlerTest extends TestCase
 {
     public function testReturnsImmediatelyOnSuccess(): void

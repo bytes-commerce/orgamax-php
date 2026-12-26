@@ -27,7 +27,6 @@ final readonly class File
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/file/'.RequestBuilder::encodePathSegment($id).'/analyze', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -39,7 +38,6 @@ final readonly class File
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/file/'.RequestBuilder::encodePathSegment($id)),
-            expectBody: false,
         );
     }
 
@@ -49,7 +47,6 @@ final readonly class File
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/file/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: false,
         );
 
         return BinaryResponse::fromPsrResponse($response);
@@ -64,7 +61,6 @@ final readonly class File
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/file/'.RequestBuilder::encodePathSegment($id).'/meta', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -76,7 +72,6 @@ final readonly class File
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/file/'.RequestBuilder::encodePathSegment($id).'/meta', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -84,6 +79,8 @@ final readonly class File
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -94,7 +91,6 @@ final readonly class File
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/file', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));
@@ -107,7 +103,6 @@ final readonly class File
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/file/upload', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

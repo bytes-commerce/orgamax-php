@@ -22,6 +22,8 @@ final readonly class DeliveryCondition
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -32,7 +34,6 @@ final readonly class DeliveryCondition
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/setting/deliveryCondition', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));
@@ -44,7 +45,6 @@ final readonly class DeliveryCondition
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/setting/deliveryCondition/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -59,7 +59,6 @@ final readonly class DeliveryCondition
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/setting/deliveryCondition/'.RequestBuilder::encodePathSegment($id), $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -72,7 +71,6 @@ final readonly class DeliveryCondition
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/setting/deliveryCondition/', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

@@ -1,20 +1,20 @@
 {
     "name": "bytes-commerce/orgamax-php",
-    "description": "Modern, framework-agnostic PHP 8.3+ client for the OrgaMax Cloud OpenAPI — issue bearer tokens, manage articles, customers, invoices, orders, offers, expenses, files, suppliers, todos, tags, settings and bookkeeping charts of accounts.",
+    "description": "Modern, framework-agnostic PHP 8.4+ client for the OrgaMax Cloud OpenAPI - issue bearer tokens, manage articles, customers, invoices, orders, offers, expenses, files, suppliers, todos, tags, settings and bookkeeping charts of accounts.",
     "keywords": [
         "orgamax",
         "erp",
         "api-client",
         "bytes-commerce",
-        "php83"
+        "php84"
     ],
     "type": "library",
     "license": "MIT",
     "authors": [
         {
-            "name": "Bytes Commerce (bytes-commerce.de)",
-            "homepage": "https://bytes-commerce.de",
-            "role": "Owner"
+            "name": "Maximilian Graf Schimmelmann",
+            "email": "office@bytes-commerce.de",
+            "homepage": "https://www.bytes-commerce.de"
         }
     ],
     "support": {
@@ -23,8 +23,8 @@
         "email": "support@bytes-commerce.de"
     },
     "require": {
-        "php": "^8.3",
         "ext-json": "*",
+        "php": "^8.4",
         "php-http/discovery": "^1.19",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
@@ -40,7 +40,7 @@
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^12.2 || ^13.5",
+        "phpunit/phpunit": "^13.5",
         "rector/rector": "^2.9",
         "symplify/easy-coding-standard": "^13.3"
     },
@@ -66,12 +66,28 @@
     },
     "scripts": {
         "test": "vendor/bin/phpunit",
-        "test:coverage": "vendor/bin/phpunit --coverage-text",
+        "test:coverage": [
+            "@php -r \"is_dir('build') || mkdir('build', 0777, true);\"",
+            "@php -d xdebug.mode=coverage vendor/bin/phpunit --coverage-clover build/coverage.xml"
+        ],
         "phpstan": "vendor/bin/phpstan analyse --no-progress",
         "ecs": "vendor/bin/ecs check src tests --no-progress-bar",
         "ecs:fix": "vendor/bin/ecs check src tests --fix --no-progress-bar",
-        "rector:dry": "vendor/bin/rector process src tests --dry-run --no-progress-bar"
+        "rector:dry": "vendor/bin/rector process src tests --dry-run --no-progress-bar",
+        "rector:fix": "vendor/bin/rector process src tests --no-progress-bar",
+        "qa": [
+            "@phpstan",
+            "@ecs",
+            "@rector:dry",
+            "@test",
+            "@coverage"
+        ],
+        "coverage": [
+            "@test:coverage",
+            "@php tools/check-coverage.php build/coverage.xml 95 90"
+        ]
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "homepage": "https://www.bytes-commerce.de"
 }

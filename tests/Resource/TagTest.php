@@ -12,13 +12,8 @@ use BytesCommerce\Orgamax\Transport\JsonCodec;
 use BytesCommerce\Orgamax\Transport\RequestBuilder;
 use BytesCommerce\Orgamax\Transport\ResponseHandler;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Tag::class)]
-#[CoversClass(RequestBuilder::class)]
-#[CoversClass(ResponseHandler::class)]
-#[CoversClass(JsonCodec::class)]
 final class TagTest extends TestCase
 {
     public function testListHitsTagsEndpoint(): void
@@ -27,10 +22,10 @@ final class TagTest extends TestCase
         $psr17 = new Psr17Factory();
         $tokenProvider = new StaticTokenProvider('test-token');
         $requestBuilder = new RequestBuilder(
-            baseUrl: 'https://api.orgamax.de/openapi',
             requestFactory: $psr17,
             streamFactory: $psr17,
             tokenProvider: $tokenProvider,
+            baseUrl: 'https://api.orgamax.de/openapi',
         );
         $responseHandler = new ResponseHandler($client);
         $tags = new Tag(

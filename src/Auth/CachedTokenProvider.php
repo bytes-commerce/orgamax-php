@@ -20,6 +20,7 @@ final readonly class CachedTokenProvider implements OrgaMaxTokenProvider
         private int $ttlSeconds,
     ) {
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
+        Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
         Assert::positiveInteger($ttlSeconds, 'TTL seconds must be positive.');
         $this->cacheKey = sprintf(
             'orgamax.token.%s',

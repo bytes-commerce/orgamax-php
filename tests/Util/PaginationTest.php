@@ -7,16 +7,15 @@ namespace BytesCommerce\Orgamax\Tests\Util;
 use BytesCommerce\Orgamax\Model\Common\ListResponse;
 use BytesCommerce\Orgamax\Util\Pagination;
 use Generator;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Webmozart\Assert\InvalidArgumentException;
 
-#[CoversClass(Pagination::class)]
 final class PaginationTest extends TestCase
 {
     public function testYieldsNothingWhenFirstPageIsEmpty(): void
     {
         $callCount = 0;
-        $pages = (function () use (&$callCount): Generator {
+        $pages = (static function () use (&$callCount): Generator {
             ++$callCount;
             yield new ListResponse(items: [], total: 0, limit: 10, offset: 0);
         })();
@@ -70,6 +69,12 @@ final class PaginationTest extends TestCase
         }
 
         self::assertSame([1, 2, 3, 4, 5], $collected);
+    }
+
+    public function testRejectsNonPositivePageSize(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        iterator_to_array(Pagination::walk(static fn (): ListResponse => new ListResponse([], 0, 0, 0), 0));
     }
 
     public function testStopsWhenPageIsShorterThanPageSize(): void

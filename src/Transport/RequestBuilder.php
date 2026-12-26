@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace BytesCommerce\Orgamax\Transport;
 
 use BytesCommerce\Orgamax\Auth\OrgaMaxTokenProvider;
+use BytesCommerce\Orgamax\Util\BaseUrl;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
+use Webmozart\Assert\Assert;
 
 final readonly class RequestBuilder
 {
@@ -17,6 +19,7 @@ final readonly class RequestBuilder
         private OrgaMaxTokenProvider $tokenProvider,
         private string $baseUrl,
     ) {
+        BaseUrl::assertValid($baseUrl);
     }
 
     public function baseUrl(): string
@@ -26,6 +29,8 @@ final readonly class RequestBuilder
 
     public static function encodePathSegment(string $value): string
     {
+        Assert::stringNotEmpty($value, 'Path segment must not be empty.');
+
         return rawurlencode($value);
     }
 
@@ -34,6 +39,8 @@ final readonly class RequestBuilder
      */
     public function buildGet(string $path, array $query): RequestInterface
     {
+        Assert::stringNotEmpty($path, 'Request path must not be empty.');
+
         $request = $this->requestFactory
             ->createRequest('GET', $this->urlWithQuery($path, $query))
             ->withHeader('Accept', 'application/json');
@@ -46,12 +53,14 @@ final readonly class RequestBuilder
      */
     public function buildPost(string $path, array $body): RequestInterface
     {
+        Assert::stringNotEmpty($path, 'Request path must not be empty.');
+
         $request = $this->requestFactory
             ->createRequest('POST', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/json');
 
-        $json = (string) json_encode($body, \JSON_THROW_ON_ERROR);
+        $json = json_encode($body, \JSON_THROW_ON_ERROR);
         $request = $request->withBody($this->streamFactory->createStream($json));
 
         return $this->withBearer($request);
@@ -62,12 +71,14 @@ final readonly class RequestBuilder
      */
     public function buildPut(string $path, array $body): RequestInterface
     {
+        Assert::stringNotEmpty($path, 'Request path must not be empty.');
+
         $request = $this->requestFactory
             ->createRequest('PUT', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json')
             ->withHeader('Content-Type', 'application/json');
 
-        $json = (string) json_encode($body, \JSON_THROW_ON_ERROR);
+        $json = json_encode($body, \JSON_THROW_ON_ERROR);
         $request = $request->withBody($this->streamFactory->createStream($json));
 
         return $this->withBearer($request);
@@ -75,6 +86,8 @@ final readonly class RequestBuilder
 
     public function buildDelete(string $path): RequestInterface
     {
+        Assert::stringNotEmpty($path, 'Request path must not be empty.');
+
         $request = $this->requestFactory
             ->createRequest('DELETE', $this->baseUrl.$path)
             ->withHeader('Accept', 'application/json');
@@ -87,6 +100,8 @@ final readonly class RequestBuilder
      */
     public function buildDeleteWithBody(string $path, array $query): RequestInterface
     {
+        Assert::stringNotEmpty($path, 'Request path must not be empty.');
+
         $request = $this->requestFactory
             ->createRequest('DELETE', $this->urlWithQuery($path, $query))
             ->withHeader('Accept', 'application/json');

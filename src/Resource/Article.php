@@ -27,7 +27,6 @@ final readonly class Article
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/article/', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -47,6 +46,8 @@ final readonly class Article
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -57,7 +58,6 @@ final readonly class Article
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/article/', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));
@@ -69,7 +69,6 @@ final readonly class Article
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/article/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -84,7 +83,6 @@ final readonly class Article
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPut('/article/'.RequestBuilder::encodePathSegment($id), $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -96,7 +94,6 @@ final readonly class Article
 
         $this->responseHandler->send(
             $this->requestBuilder->buildDelete('/article/'.RequestBuilder::encodePathSegment($id)),
-            expectBody: false,
         );
     }
 
@@ -107,7 +104,6 @@ final readonly class Article
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildPost('/setting/article', $payload),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

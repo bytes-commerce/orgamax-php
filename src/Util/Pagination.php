@@ -6,6 +6,7 @@ namespace BytesCommerce\Orgamax\Util;
 
 use BytesCommerce\Orgamax\Model\Common\ListResponse;
 use Generator;
+use Webmozart\Assert\Assert;
 
 final class Pagination
 {
@@ -16,6 +17,8 @@ final class Pagination
      */
     public static function walk(callable $listCall, int $pageSize): Generator
     {
+        Assert::positiveInteger($pageSize, 'Page size must be positive.');
+
         $offset = 0;
         while (true) {
             $page = $listCall($pageSize, $offset);

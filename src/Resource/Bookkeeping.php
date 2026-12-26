@@ -22,7 +22,6 @@ final readonly class Bookkeeping
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/bookkeeping/getchartofaccounts', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

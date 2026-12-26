@@ -11,11 +11,9 @@ use BytesCommerce\Orgamax\Auth\StaticTokenProvider;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeResponseWithBody;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
-#[CoversClass(CachedTokenProvider::class)]
 final class CachedTokenProviderTest extends TestCase
 {
     public function testFetchesTokenFromAuthenticatorOnFirstCall(): void

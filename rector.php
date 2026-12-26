@@ -6,6 +6,7 @@ use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\CodingStyle\Rector\FuncCall\CallUserFuncArrayToVariadicRector;
 use Rector\Config\RectorConfig;
+use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeDeclarationRector;
@@ -21,26 +22,33 @@ return RectorConfig::configure()
         __DIR__ . '/tests',
     ])
     ->withImportNames(removeUnusedImports: true)
-    ->withTypeCoverageLevel(0)
+    ->withSkip([
+        Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector::class,
+    ])
+    ->withPhpSets(php84: true)
 
-    ->withPhpSets(php83: true)
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+        privatization: true,
+        phpunitCodeQuality: true,
+        phpunitNarrowAsserts: true,
+        phpunitMockToStub: true,
+        doctrineCodeQuality: true,
+        symfonyCodeQuality: true,
+        symfonyConfigs: true,
+    )
 
     ->withRules([
         AddParamTypeDeclarationRector::class,
         AddReturnTypeDeclarationRector::class,
         TypedPropertyFromAssignsRector::class,
-        BoolReturnTypeFromBooleanConstReturnsRector::class,
-        NumericReturnTypeFromStrictScalarReturnsRector::class,
-        StringReturnTypeFromStrictScalarReturnsRector::class,
-        InlineConstructorDefaultToPropertyRector::class,
     ])
 
     ->withRules([
-        RemoveEmptyClassMethodRector::class,
-        RemoveUnusedPrivateMethodRector::class,
-        SimplifyUselessVariableRector::class,
     ])
 
     ->withRules([
-        CallUserFuncArrayToVariadicRector::class,
     ]);

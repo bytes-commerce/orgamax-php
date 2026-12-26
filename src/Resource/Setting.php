@@ -22,7 +22,6 @@ final readonly class Setting
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/setting/account', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -32,7 +31,6 @@ final readonly class Setting
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/setting/miscellaneous', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

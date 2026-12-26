@@ -13,13 +13,8 @@ use BytesCommerce\Orgamax\Transport\RequestBuilder;
 use BytesCommerce\Orgamax\Transport\ResponseHandler;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Override;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(Bookkeeping::class)]
-#[CoversClass(RequestBuilder::class)]
-#[CoversClass(ResponseHandler::class)]
-#[CoversClass(JsonCodec::class)]
 final class BookkeepingTest extends TestCase
 {
     private FakeHttpClient $client;
@@ -33,10 +28,10 @@ final class BookkeepingTest extends TestCase
         $this->client = new FakeHttpClient();
         $tokenProvider = new StaticTokenProvider('test-token');
         $requestBuilder = new RequestBuilder(
-            baseUrl: 'https://api.orgamax.de/openapi',
             requestFactory: $psr17,
             streamFactory: $psr17,
             tokenProvider: $tokenProvider,
+            baseUrl: 'https://api.orgamax.de/openapi',
         );
         $responseHandler = new ResponseHandler($this->client);
         $this->bookkeeping = new Bookkeeping(

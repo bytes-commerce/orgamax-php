@@ -27,7 +27,6 @@ final readonly class Offer
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/offer/document/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: false,
         );
 
         return BinaryResponse::fromPsrResponse($response);
@@ -39,7 +38,6 @@ final readonly class Offer
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/offer/'.RequestBuilder::encodePathSegment($id), []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));
@@ -47,6 +45,8 @@ final readonly class Offer
 
     public function list(int $limit = 50, int $offset = 0, string $filter = ''): ListResponse
     {
+        Assert::positiveInteger($limit, 'Limit must be positive.');
+        Assert::greaterThanEq($offset, 0, 'Offset must not be negative.');
         $query = [
             'limit' => $limit,
             'offset' => $offset,
@@ -57,7 +57,6 @@ final readonly class Offer
 
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/offer', $query),
-            expectBody: true,
         );
 
         return ListResponse::fromArray($this->jsonCodec->decode($response));

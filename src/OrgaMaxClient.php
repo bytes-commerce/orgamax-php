@@ -243,6 +243,8 @@ final readonly class OrgaMaxClient
      */
     public function paginate(callable $listCall, int $pageSize = self::DEFAULT_PAGE_SIZE): Generator
     {
+        Assert::positiveInteger($pageSize, 'Page size must be positive.');
+
         return Pagination::walk($listCall, $pageSize);
     }
 }

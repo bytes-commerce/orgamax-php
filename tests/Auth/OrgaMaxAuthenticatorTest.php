@@ -11,10 +11,8 @@ use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeClientException;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeResponseWithBody;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(OrgaMaxAuthenticator::class)]
 final class OrgaMaxAuthenticatorTest extends TestCase
 {
     public function testExchangeOwnershipIdSendsBasicAuthAndReturnsToken(): void
@@ -43,10 +41,7 @@ final class OrgaMaxAuthenticatorTest extends TestCase
         self::assertSame('POST', $sent->getMethod());
         self::assertSame('https://api.orgamax.de/openapi/auth/token', (string) $sent->getUri());
         self::assertSame('/openapi/auth/token', $sent->getUri()->getPath());
-        self::assertSame(
-            'Basic '.base64_encode('my-key:my-secret'),
-            $sent->getHeaderLine('Authorization'),
-        );
+        self::assertSame('Basic '.base64_encode('my-key:my-secret'), $sent->getHeaderLine('Authorization'));
         self::assertSame('application/json', $sent->getHeaderLine('Content-Type'));
         self::assertSame('{"ownershipId":"ownership-42"}', (string) $sent->getBody());
     }

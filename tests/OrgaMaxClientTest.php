@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace BytesCommerce\Orgamax\Tests;
 
+use BytesCommerce\Orgamax\Auth\InMemoryTokenCache;
 use BytesCommerce\Orgamax\Auth\OrgaMaxAuthenticator;
 use BytesCommerce\Orgamax\Auth\StaticTokenProvider;
 use BytesCommerce\Orgamax\Model\Common\ListResponse;
 use BytesCommerce\Orgamax\OrgaMaxClient;
+use BytesCommerce\Orgamax\OrgaMaxConfig;
 use BytesCommerce\Orgamax\Resource\Article;
 use BytesCommerce\Orgamax\Resource\Bookkeeping;
 use BytesCommerce\Orgamax\Resource\Customer;
@@ -28,10 +30,9 @@ use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeResponseWithBody;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Override;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Webmozart\Assert\InvalidArgumentException;
 
-#[CoversClass(OrgaMaxClient::class)]
 final class OrgaMaxClientTest extends TestCase
 {
     private FakeHttpClient $client;
@@ -69,9 +70,7 @@ final class OrgaMaxClientTest extends TestCase
 
     public function testAuthenticatorIsExposedDirectly(): void
     {
-        $client = $this->makeClient();
-
-        self::assertInstanceOf(OrgaMaxAuthenticator::class, $client->authenticator());
+        self::assertInstanceOf(OrgaMaxAuthenticator::class, $this->makeClient()->authenticator());
     }
 
     public function testCreateFactoryMethodAcceptsInMemoryCache(): void
@@ -88,6 +87,18 @@ final class OrgaMaxClientTest extends TestCase
         );
 
         self::assertInstanceOf(Article::class, $client->articles());
+    }
+
+    public function testFromConfigUsesInjectedDependenciesAndDefaultProvider(): void
+    {
+        $config = OrgaMaxConfig::default('key', 'secret', 'owner')
+            ->withHttpClient($this->client)
+            ->withRequestFactory($this->psr17)
+            ->withStreamFactory($this->psr17);
+
+        $client = OrgaMaxClient::fromConfig($config);
+
+        self::assertInstanceOf(Customer::class, $client->customers());
     }
 
     public function testDefaultPageSizeIsDocumented(): void
@@ -124,8 +135,7 @@ final class OrgaMaxClientTest extends TestCase
 
         $ids = [];
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()
-                ->list(limit: $limit, offset: $offset),
+            static fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
             pageSize: 2,
         ) as $row) {
             $ids[] = $row['id'];
@@ -138,7 +148,6 @@ final class OrgaMaxClientTest extends TestCase
     public function testPaginateStopsOnEmptyPage(): void
     {
         $client = $this->makeClient();
-
         $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
             'data' => [],
             'meta' => [
@@ -150,10 +159,9 @@ final class OrgaMaxClientTest extends TestCase
 
         $count = 0;
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()
-                ->list(limit: $limit, offset: $offset),
+            static fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
         ) as $row) {
-            $count++;
+            ++$count;
         }
 
         self::assertSame(0, $count);
@@ -164,51 +172,67 @@ final class OrgaMaxClientTest extends TestCase
     {
         $client = $this->makeClient();
 
-        $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
-            'data' => [[
+        foreach ([
+            [[
                 'id' => 1,
             ], [
                 'id' => 2,
             ]],
-            'meta' => [
-                'total' => 5,
-                'limit' => 2,
-                'offset' => 0,
-            ],
-        ], \JSON_THROW_ON_ERROR)));
-        $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
-            'data' => [[
+            [[
                 'id' => 3,
             ], [
                 'id' => 4,
             ]],
-            'meta' => [
-                'total' => 5,
-                'limit' => 2,
-                'offset' => 2,
-            ],
-        ], \JSON_THROW_ON_ERROR)));
-        $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
-            'data' => [[
+            [[
                 'id' => 5,
             ]],
-            'meta' => [
-                'total' => 5,
-                'limit' => 2,
-                'offset' => 4,
-            ],
-        ], \JSON_THROW_ON_ERROR)));
+        ] as $offset => $items) {
+            $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
+                'data' => $items,
+                'meta' => [
+                    'total' => 5,
+                    'limit' => 2,
+                    'offset' => $offset * 2,
+                ],
+            ], \JSON_THROW_ON_ERROR)));
+        }
 
         $ids = [];
         foreach ($client->paginate(
-            fn (int $limit, int $offset): ListResponse => $client->users()
-                ->list(limit: $limit, offset: $offset),
+            static fn (int $limit, int $offset): ListResponse => $client->users()->list(limit: $limit, offset: $offset),
             pageSize: 2,
         ) as $row) {
             $ids[] = $row['id'];
         }
 
         self::assertSame([1, 2, 3, 4, 5], $ids);
+    }
+
+    public function testPaginateRejectsNonPositivePageSize(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->makeClient()->paginate(
+            static fn (int $limit, int $offset): ListResponse => new ListResponse([], 0, 0, 0),
+            pageSize: 0,
+        );
+    }
+
+    public function testCreateFactoriesValidateBaseUrlBeforeDiscovery(): void
+    {
+        $cache = new InMemoryTokenCache();
+        $failures = 0;
+        foreach ([
+            static fn (): OrgaMaxClient => OrgaMaxClient::create('k', 's', 'o', 'http://remote.example/openapi'),
+            static fn (): OrgaMaxClient => OrgaMaxClient::createWithCache('k', 's', 'o', $cache, 'http://remote.example/openapi'),
+        ] as $factory) {
+            try {
+                $factory();
+            } catch (InvalidArgumentException) {
+                ++$failures;
+            }
+        }
+        self::assertSame(2, $failures);
     }
 
     private function makeClient(): OrgaMaxClient

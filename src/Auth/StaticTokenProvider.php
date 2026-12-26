@@ -14,6 +14,7 @@ final class StaticTokenProvider implements OrgaMaxTokenProvider
     public function __construct(string $bearerToken)
     {
         Assert::stringNotEmpty($bearerToken, 'Bearer token must not be empty.');
+        Assert::notWhitespaceOnly($bearerToken, 'Bearer token must not be empty.');
         $this->bearerToken = $bearerToken;
     }
 
@@ -31,6 +32,7 @@ final class StaticTokenProvider implements OrgaMaxTokenProvider
     public function update(string $bearerToken): void
     {
         Assert::stringNotEmpty($bearerToken, 'Bearer token must not be empty.');
+        Assert::notWhitespaceOnly($bearerToken, 'Bearer token must not be empty.');
         $this->bearerToken = $bearerToken;
     }
 }

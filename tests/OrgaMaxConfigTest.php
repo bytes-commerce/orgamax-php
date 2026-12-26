@@ -11,7 +11,6 @@ use BytesCommerce\Orgamax\Auth\StaticTokenProvider;
 use BytesCommerce\Orgamax\OrgaMaxConfig;
 use BytesCommerce\Orgamax\Tests\Fixtures\TestDouble\FakeHttpClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
-use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
@@ -19,7 +18,6 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\SimpleCache\CacheInterface;
 use Webmozart\Assert\InvalidArgumentException;
 
-#[CoversClass(OrgaMaxConfig::class)]
 final class OrgaMaxConfigTest extends TestCase
 {
     public function testDefaultUsesProductionBaseUrl(): void

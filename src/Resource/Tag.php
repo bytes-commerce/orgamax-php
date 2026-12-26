@@ -22,7 +22,6 @@ final readonly class Tag
     {
         $response = $this->responseHandler->send(
             $this->requestBuilder->buildGet('/tags', []),
-            expectBody: true,
         );
 
         return Response::fromArray($this->jsonCodec->decode($response));

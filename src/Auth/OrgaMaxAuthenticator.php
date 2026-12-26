@@ -43,7 +43,7 @@ final readonly class OrgaMaxAuthenticator
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
         Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
 
-        $json = (string) json_encode([
+        $json = json_encode([
             'ownershipId' => $ownershipId,
         ], \JSON_THROW_ON_ERROR);
         $request = $this->requestFactory
