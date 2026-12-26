@@ -8,6 +8,7 @@ use BytesCommerce\Orgamax\Exception\AuthenticationException;
 use BytesCommerce\Orgamax\Exception\NoPreviousThrowable;
 use BytesCommerce\Orgamax\Exception\OrgaMaxException;
 use BytesCommerce\Orgamax\Exception\TransportException;
+use BytesCommerce\Orgamax\Util\BaseUrl;
 use DateTimeImmutable;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
@@ -26,12 +27,21 @@ final readonly class OrgaMaxAuthenticator
         private string $baseUrl,
     ) {
         Assert::stringNotEmpty($apiKey, 'API key must not be empty.');
+        Assert::notWhitespaceOnly($apiKey, 'API key must not be empty.');
         Assert::stringNotEmpty($apiSecret, 'API secret must not be empty.');
+        Assert::notWhitespaceOnly($apiSecret, 'API secret must not be empty.');
+        BaseUrl::assertValid($baseUrl);
+    }
+
+    public function cacheScope(): string
+    {
+        return hash('sha256', implode("\0", [$this->baseUrl, $this->apiKey, $this->apiSecret]));
     }
 
     public function exchangeOwnershipId(string $ownershipId): Token
     {
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
+        Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
 
         $json = (string) json_encode([
             'ownershipId' => $ownershipId,
@@ -69,9 +79,18 @@ final readonly class OrgaMaxAuthenticator
             throw new AuthenticationException('Auth response did not contain a token.', $status, [], [], new NoPreviousThrowable());
         }
 
+        $rawExpiresIn = $payload['expires_in'] ?? null;
+        $expiresIn = 86_400;
+        if (is_int($rawExpiresIn) || is_float($rawExpiresIn) || (is_string($rawExpiresIn) && is_numeric($rawExpiresIn))) {
+            $parsedExpiresIn = (int) $rawExpiresIn;
+            if ($parsedExpiresIn > 0) {
+                $expiresIn = min($parsedExpiresIn, 86_400);
+            }
+        }
+
         return new Token(
             bearerToken: $rawToken,
-            expiresAt: new DateTimeImmutable('+24 hours'),
+            expiresAt: new DateTimeImmutable(sprintf('+%d seconds', $expiresIn)),
         );
     }
 }

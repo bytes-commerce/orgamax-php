@@ -110,6 +110,53 @@ final class RetryHandlerTest extends TestCase
         self::assertSame(3, $calls, 'first attempt + 2 retries = 3 calls');
     }
 
+    public function testRetryAfterIsClampedToMaxDelay(): void
+    {
+        $handler = new RetryHandler(maxAttempts: 1, baseDelayMs: 1, maxDelayMs: 5);
+
+        $started = microtime(true);
+        $calls = 0;
+        try {
+            $handler->run(static function () use (&$calls): string {
+                ++$calls;
+                throw new RateLimitException('rate limited', 429, [], [
+                    'retry-after' => '100',
+                ], new RuntimeException());
+            });
+        } catch (RateLimitException) {
+        }
+
+        self::assertSame(2, $calls);
+        self::assertLessThan(0.5, microtime(true) - $started);
+    }
+
+    public function testHugeRetryAfterDoesNotOverflow(): void
+    {
+        $handler = new RetryHandler(maxAttempts: 1, baseDelayMs: 1, maxDelayMs: 5);
+
+        $started = microtime(true);
+        try {
+            $handler->run(static function (): string {
+                throw new RateLimitException('rate limited', 429, [], [
+                    'retry-after' => '10000000000000000',
+                ], new RuntimeException());
+            });
+        } catch (RateLimitException) {
+        }
+
+        self::assertLessThan(0.5, microtime(true) - $started);
+    }
+
+    public function testRetryAfterHeaderIsCaseInsensitive(): void
+    {
+        $exception = new RateLimitException('rate limited', 429, [], [
+            'Retry-After' => '7',
+        ], new RuntimeException());
+
+        self::assertSame(7, $exception->retryAfter());
+        self::assertTrue($exception->hasRetryAfter());
+    }
+
     public function testComputeDelayIsExponentialAndCapped(): void
     {
         $handler = new RetryHandler(maxAttempts: 10, baseDelayMs: 100, maxDelayMs: 500);

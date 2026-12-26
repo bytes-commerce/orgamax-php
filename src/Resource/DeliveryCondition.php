@@ -43,7 +43,7 @@ final readonly class DeliveryCondition
         Assert::stringNotEmpty($id, 'DeliveryCondition id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/setting/deliveryCondition/'.$id, []),
+            $this->requestBuilder->buildGet('/setting/deliveryCondition/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 
@@ -58,7 +58,7 @@ final readonly class DeliveryCondition
         Assert::stringNotEmpty($id, 'DeliveryCondition id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/setting/deliveryCondition/'.$id, $payload),
+            $this->requestBuilder->buildPut('/setting/deliveryCondition/'.RequestBuilder::encodePathSegment($id), $payload),
             expectBody: true,
         );
 

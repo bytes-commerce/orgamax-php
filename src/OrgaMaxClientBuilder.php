@@ -6,6 +6,7 @@ namespace BytesCommerce\Orgamax;
 
 use BytesCommerce\Orgamax\Auth\OrgaMaxTokenProvider;
 use BytesCommerce\Orgamax\Auth\StaticTokenProvider;
+use BytesCommerce\Orgamax\Util\BaseUrl;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -40,6 +41,7 @@ final class OrgaMaxClientBuilder
     public function withApiKey(string $apiKey): self
     {
         Assert::stringNotEmpty($apiKey, 'API key must not be empty.');
+        Assert::notWhitespaceOnly($apiKey, 'API key must not be empty.');
 
         $this->apiKey = $apiKey;
 
@@ -49,6 +51,7 @@ final class OrgaMaxClientBuilder
     public function withApiSecret(string $apiSecret): self
     {
         Assert::stringNotEmpty($apiSecret, 'API secret must not be empty.');
+        Assert::notWhitespaceOnly($apiSecret, 'API secret must not be empty.');
 
         $this->apiSecret = $apiSecret;
 
@@ -58,6 +61,7 @@ final class OrgaMaxClientBuilder
     public function withOwnershipId(string $ownershipId): self
     {
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
+        Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
 
         $this->ownershipId = $ownershipId;
 
@@ -66,7 +70,7 @@ final class OrgaMaxClientBuilder
 
     public function withBaseUrl(string $baseUrl): self
     {
-        Assert::stringNotEmpty($baseUrl, 'Base URL must not be empty.');
+        BaseUrl::assertValid($baseUrl);
 
         $this->baseUrl = $baseUrl;
 
@@ -97,8 +101,6 @@ final class OrgaMaxClientBuilder
     public function withTokenCache(CacheInterface $tokenCache): self
     {
         $this->tokenCache = $tokenCache;
-
-        $this->tokenProvider = null;
 
         return $this;
     }

@@ -6,6 +6,7 @@ namespace BytesCommerce\Orgamax;
 
 use BytesCommerce\Orgamax\Auth\OrgaMaxTokenProvider;
 use BytesCommerce\Orgamax\Auth\StaticTokenProvider;
+use BytesCommerce\Orgamax\Util\BaseUrl;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -28,9 +29,12 @@ final readonly class OrgaMaxConfig
         public ?OrgaMaxTokenProvider $tokenProvider,
     ) {
         Assert::stringNotEmpty($apiKey, 'API key must not be empty.');
+        Assert::notWhitespaceOnly($apiKey, 'API key must not be empty.');
         Assert::stringNotEmpty($apiSecret, 'API secret must not be empty.');
+        Assert::notWhitespaceOnly($apiSecret, 'API secret must not be empty.');
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
-        Assert::stringNotEmpty($baseUrl, 'Base URL must not be empty.');
+        Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
+        BaseUrl::assertValid($baseUrl);
     }
 
     public static function default(

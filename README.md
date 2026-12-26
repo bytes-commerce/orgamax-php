@@ -110,9 +110,12 @@ OrgaMax Cloud uses a two-step handshake that matches the
    bearer token is attached as `Authorization: Bearer ...` to every
    subsequent call.
 
-The bundled `CachedTokenProvider` stores the bearer token under
-`orgamax.token.{ownershipId}` in your PSR-16 cache, so you only pay the
-handshake once per TTL window (default 24 h).
+The bundled `CachedTokenProvider` stores the bearer token under a
+hash derived from the ownership ID and the configured base URL and API
+credentials (`orgamax.token.<sha256>`), so tokens cannot leak between
+different hosts or credential contexts sharing one cache. The handshake
+is only paid once per TTL window (default 24 h; the API `expires_in` is
+honoured when shorter).
 
 `StaticTokenProvider` lets you inject a pre-minted token: handy for
 test suites or for tokens issued by a sidecar process.
@@ -137,7 +140,7 @@ $client = OrgaMaxClient::builder()
 | `apiKey`         | yes      | _none_                                  | OrgaMax Cloud API key              |
 | `apiSecret`      | yes      | _none_                                  | OrgaMax Cloud API secret           |
 | `ownershipId`    | yes      | _none_                                  | The ownership / tenant ID          |
-| `baseUrl`        | no       | `https://api.orgamax.de/openapi`        | Staging / on-prem gateway          |
+| `baseUrl`        | no       | `https://api.orgamax.de/openapi`        | HTTPS staging / on-prem gateway (plain HTTP only for loopback) |
 | `httpClient`     | no       | `php-http/discovery` PSR-18 lookup      | Guzzle 7, Symfony HttpClient, …    |
 | `requestFactory` | no       | `php-http/discovery` PSR-17 lookup      | `nyholm/psr7`, `guzzle/psr7`, …    |
 | `streamFactory`  | no       | `php-http/discovery` PSR-17 lookup      | `nyholm/psr7`, `guzzle/psr7`, …    |

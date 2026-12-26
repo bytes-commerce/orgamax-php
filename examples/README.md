@@ -36,7 +36,8 @@ export ORGAMAX_OWNERSHIP_ID="..."
 php examples/01-quickstart.php
 ```
 
-The scripts are intentionally short and free of side effects. They print
-the request they would send (or the response they would parse) — the
-OrgaMax Cloud API itself is never hit, so the scripts are safe to run
-in any environment.
+The scripts are intentionally short but make real requests to the
+configured OrgaMax API when valid credentials are set. Use only dummy or
+test-tenant data: example 03 creates an order and invoice, sends and locks
+the invoice, records a payment, and writes a PDF under `examples/`. Never
+run them against production data or with production credentials.

@@ -24,10 +24,9 @@ final class RateLimitException extends OrgaMaxException
 
     public function retryAfter(): int
     {
-        if (array_key_exists('retry-after', $this->responseHeaders())) {
-            $header = $this->responseHeaders()['retry-after'];
-            if (is_numeric($header)) {
-                return (int) $header;
+        foreach ($this->responseHeaders() as $name => $value) {
+            if (strtolower((string) $name) === 'retry-after' && is_numeric($value)) {
+                return max(0, (int) $value);
             }
         }
 

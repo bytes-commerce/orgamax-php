@@ -41,7 +41,7 @@ final readonly class Customer
         Assert::stringNotEmpty($id, 'Customer id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/customer/'.$id, $payload),
+            $this->requestBuilder->buildPut('/customer/'.RequestBuilder::encodePathSegment($id), $payload),
             expectBody: true,
         );
 
@@ -65,7 +65,7 @@ final readonly class Customer
         Assert::stringNotEmpty($id, 'Customer id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/customer/'.$id, []),
+            $this->requestBuilder->buildGet('/customer/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 

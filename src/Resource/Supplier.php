@@ -68,7 +68,7 @@ final readonly class Supplier
         Assert::stringNotEmpty($id, 'Supplier id must not be empty.');
 
         $this->responseHandler->send(
-            $this->requestBuilder->buildDelete('/supplier/'.$id),
+            $this->requestBuilder->buildDelete('/supplier/'.RequestBuilder::encodePathSegment($id)),
             expectBody: false,
         );
     }
@@ -81,7 +81,7 @@ final readonly class Supplier
         Assert::stringNotEmpty($id, 'Supplier id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPut('/supplier/'.$id, $payload),
+            $this->requestBuilder->buildPut('/supplier/'.RequestBuilder::encodePathSegment($id), $payload),
             expectBody: true,
         );
 
@@ -93,7 +93,7 @@ final readonly class Supplier
         Assert::stringNotEmpty($id, 'Supplier id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/supplier/'.$id, []),
+            $this->requestBuilder->buildGet('/supplier/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 

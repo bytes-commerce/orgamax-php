@@ -71,6 +71,18 @@ final class FileTest extends TestCase
         self::assertSame('/openapi/file/f1', $sent->getUri()->getPath());
     }
 
+    public function testDownloadEncodesIdAsSinglePathSegment(): void
+    {
+        $this->client->enqueue(new FakeResponseWithBody(200, 'binary-content', [
+            'Content-Type' => 'application/octet-stream',
+        ]));
+
+        $this->files->download('../setting/account');
+
+        $sent = $this->client->sentRequests[0];
+        self::assertSame('/openapi/file/..%2Fsetting%2Faccount', $sent->getUri()->getPath());
+    }
+
     public function testDownloadReturnsBinary(): void
     {
         $this->client->enqueue(new FakeResponseWithBody(200, 'binary-content', [

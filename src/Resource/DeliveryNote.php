@@ -26,7 +26,7 @@ final readonly class DeliveryNote
         Assert::stringNotEmpty($id, 'DeliveryNote id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/deliveryNote/document/'.$id, []),
+            $this->requestBuilder->buildGet('/deliveryNote/document/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: false,
         );
 
@@ -38,7 +38,7 @@ final readonly class DeliveryNote
         Assert::stringNotEmpty($id, 'DeliveryNote id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/deliveryNote/'.$id, []),
+            $this->requestBuilder->buildGet('/deliveryNote/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 

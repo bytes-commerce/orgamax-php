@@ -21,7 +21,10 @@ final readonly class CachedTokenProvider implements OrgaMaxTokenProvider
     ) {
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
         Assert::positiveInteger($ttlSeconds, 'TTL seconds must be positive.');
-        $this->cacheKey = sprintf('orgamax.token.%s', $ownershipId);
+        $this->cacheKey = sprintf(
+            'orgamax.token.%s',
+            hash('sha256', $ownershipId."\0".$authenticator->cacheScope()),
+        );
     }
 
     public static function withDefaultTtl(
@@ -40,11 +43,12 @@ final readonly class CachedTokenProvider implements OrgaMaxTokenProvider
             is_array($cached)
             && array_key_exists('token', $cached)
             && is_string($cached['token'])
+            && $cached['token'] !== ''
         ) {
             $rawExpiresAt = $cached['expires_at'] ?? '';
             if (is_string($rawExpiresAt) && $rawExpiresAt !== '') {
-                $expiresAt = new DateTimeImmutable($rawExpiresAt);
-                if ($expiresAt > new DateTimeImmutable()) {
+                $expiresAt = DateTimeImmutable::createFromFormat(\DATE_ATOM, $rawExpiresAt);
+                if ($expiresAt !== false && $expiresAt > new DateTimeImmutable()) {
                     return $cached['token'];
                 }
             }

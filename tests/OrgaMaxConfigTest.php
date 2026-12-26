@@ -108,6 +108,25 @@ final class OrgaMaxConfigTest extends TestCase
         OrgaMaxConfig::default('k', 's', '');
     }
 
+    public function testRejectsPlainHttpRemoteBaseUrl(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        OrgaMaxConfig::default('k', 's', 'o')->withBaseUrl('http://api.orgamax.de/openapi');
+    }
+
+    public function testRejectsBaseUrlWithCredentials(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        OrgaMaxConfig::default('k', 's', 'o')->withBaseUrl('https://user:pass@api.orgamax.de/openapi');
+    }
+
+    public function testAllowsLoopbackHttpBaseUrl(): void
+    {
+        $config = OrgaMaxConfig::default('k', 's', 'o')->withBaseUrl('http://localhost:8080/openapi');
+
+        self::assertSame('http://localhost:8080/openapi', $config->baseUrl);
+    }
+
     public function testHttpClientIsTypedAsPsr18(): void
     {
         $config = OrgaMaxConfig::default('k', 's', 'o')->withHttpClient(new FakeHttpClient());

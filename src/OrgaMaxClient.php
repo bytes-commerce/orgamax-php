@@ -28,6 +28,7 @@ use BytesCommerce\Orgamax\Resource\User;
 use BytesCommerce\Orgamax\Transport\JsonCodec;
 use BytesCommerce\Orgamax\Transport\RequestBuilder;
 use BytesCommerce\Orgamax\Transport\ResponseHandler;
+use BytesCommerce\Orgamax\Util\BaseUrl;
 use BytesCommerce\Orgamax\Util\Pagination;
 use Generator;
 use Http\Discovery\Psr17FactoryDiscovery;
@@ -61,9 +62,12 @@ final readonly class OrgaMaxClient
         string $baseUrl,
     ) {
         Assert::stringNotEmpty($apiKey, 'API key must not be empty.');
+        Assert::notWhitespaceOnly($apiKey, 'API key must not be empty.');
         Assert::stringNotEmpty($apiSecret, 'API secret must not be empty.');
+        Assert::notWhitespaceOnly($apiSecret, 'API secret must not be empty.');
         Assert::stringNotEmpty($ownershipId, 'Ownership id must not be empty.');
-        Assert::stringNotEmpty($baseUrl, 'Base URL must not be empty.');
+        Assert::notWhitespaceOnly($ownershipId, 'Ownership id must not be empty.');
+        BaseUrl::assertValid($baseUrl);
 
         $this->authenticator = new OrgaMaxAuthenticator(
             apiKey: $apiKey,

@@ -29,7 +29,7 @@ final readonly class Order
         Assert::stringNotEmpty($orderId, 'Order id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildPost('/order/'.$orderId.'/invoice', $payload),
+            $this->requestBuilder->buildPost('/order/'.RequestBuilder::encodePathSegment($orderId).'/invoice', $payload),
             expectBody: true,
         );
 
@@ -54,7 +54,7 @@ final readonly class Order
         Assert::stringNotEmpty($id, 'Order id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/order/document/'.$id, []),
+            $this->requestBuilder->buildGet('/order/document/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: false,
         );
 
@@ -66,7 +66,7 @@ final readonly class Order
         Assert::stringNotEmpty($id, 'Order id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/order/'.$id, []),
+            $this->requestBuilder->buildGet('/order/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 

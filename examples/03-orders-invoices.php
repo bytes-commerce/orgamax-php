@@ -51,8 +51,10 @@ $client->invoices()->lock($invoiceId);
 echo "Invoice locked\n";
 
 $pdf = $client->invoices()->downloadDocument($invoiceId);
-file_put_contents(__DIR__ . "/invoice-{$invoiceId}.pdf", $pdf->body());
-echo "Invoice PDF saved to examples/invoice-{$invoiceId}.pdf\n";
+$safeInvoiceId = preg_replace('/[^A-Za-z0-9_-]/', '_', (string) $invoiceId) ?? 'invoice';
+$filename = __DIR__ . "/invoice-{$safeInvoiceId}.pdf";
+file_put_contents($filename, $pdf->toString());
+echo "Invoice PDF saved to {$filename}\n";
 
 $client->invoices()->addPayment($invoiceId, [
     'amount'      => 199.00,

@@ -26,7 +26,7 @@ final readonly class Offer
         Assert::stringNotEmpty($id, 'Offer id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/offer/document/'.$id, []),
+            $this->requestBuilder->buildGet('/offer/document/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: false,
         );
 
@@ -38,7 +38,7 @@ final readonly class Offer
         Assert::stringNotEmpty($id, 'Offer id must not be empty.');
 
         $response = $this->responseHandler->send(
-            $this->requestBuilder->buildGet('/offer/'.$id, []),
+            $this->requestBuilder->buildGet('/offer/'.RequestBuilder::encodePathSegment($id), []),
             expectBody: true,
         );
 

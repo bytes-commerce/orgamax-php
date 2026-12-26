@@ -24,6 +24,11 @@ final readonly class RequestBuilder
         return $this->baseUrl;
     }
 
+    public static function encodePathSegment(string $value): string
+    {
+        return rawurlencode($value);
+    }
+
     /**
      * @param array<string, scalar|null> $query
      */

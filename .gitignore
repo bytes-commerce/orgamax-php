@@ -9,3 +9,5 @@
 .phpunit-watcher.yml
 ./docs
 .claude-flow
+.env
+.env.*

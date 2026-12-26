@@ -101,6 +101,20 @@ final class CustomerTest extends TestCase
         self::assertSame('/openapi/customer/c1', $sent->getUri()->getPath());
     }
 
+    public function testGetEncodesIdAsSinglePathSegment(): void
+    {
+        $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
+            'data' => [],
+            'meta' => [],
+        ], \JSON_THROW_ON_ERROR)));
+
+        $this->customers->get('../invoice/123?foo=bar');
+
+        $sent = $this->client->sentRequests[0];
+        self::assertSame('/openapi/customer/..%2Finvoice%2F123%3Ffoo%3Dbar', $sent->getUri()->getPath());
+        self::assertSame('', $sent->getUri()->getQuery());
+    }
+
     public function testListBuildsQuery(): void
     {
         $this->client->enqueue(new FakeResponseWithBody(200, json_encode([
