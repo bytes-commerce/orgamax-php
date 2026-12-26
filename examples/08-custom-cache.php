@@ -2,21 +2,6 @@
 
 declare(strict_types=1);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use BytesCommerce\Orgamax\OrgaMaxClient;
@@ -34,20 +19,5 @@ $client = OrgaMaxClient::builder()
     ->withTokenCache($cache)
     ->build();
 
-
-
-
 $articles = $client->articles()->list(limit: 10, offset: 0);
 echo "Fetched " . count($articles->items) . " articles using a cached token\n";
-
-
-
-
-
-
-
-
-
-
-
-

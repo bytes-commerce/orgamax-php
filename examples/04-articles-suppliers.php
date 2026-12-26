@@ -2,16 +2,6 @@
 
 declare(strict_types=1);
 
-
-
-
-
-
-
-
-
-
-
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use BytesCommerce\Orgamax\OrgaMaxClient;
@@ -21,7 +11,6 @@ $client = OrgaMaxClient::create(
     apiSecret: getenv('ORGAMAX_API_SECRET') ?: 'demo-secret',
     ownershipId: getenv('ORGAMAX_OWNERSHIP_ID') ?: 'demo-ownership',
 );
-
 
 $article = $client->articles()->create([
     'article' => [
@@ -35,8 +24,6 @@ $article = $client->articles()->create([
 $articleId = $article->first()['id'] ?? null;
 echo "Created article id={$articleId}\n";
 
-
-
 $client->articles()->upsert(
     payload: [
         'article' => [
@@ -48,7 +35,6 @@ $client->articles()->upsert(
 );
 echo "Updated article via upsert()\n";
 
-
 $supplier = $client->suppliers()->create([
     'supplier' => [
         'name'           => 'ACME Wholesale',
@@ -59,13 +45,11 @@ $supplier = $client->suppliers()->create([
 $supplierId = $supplier->first()['id'] ?? null;
 echo "Created supplier id={$supplierId}\n";
 
-
 $client->articles()->createSetting([
     'units'      => 'Stk., Liter, Karton',
     'categories' => 'Zubehoer, Ersatzteile',
 ]);
 echo "Article settings pushed\n";
-
 
 $page = $client->articles()->list(limit: 100, offset: 0);
 echo sprintf("Catalogue: %d of %d articles on this page\n", count($page->items), $page->total);

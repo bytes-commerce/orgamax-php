@@ -91,7 +91,6 @@ return ECSConfig::configure()
         common: true,
     )
     ->withRules([
-
         EncodingFixer::class,
         NonPrintableCharacterFixer::class,
         IndentationTypeFixer::class,
@@ -107,13 +106,11 @@ return ECSConfig::configure()
         NoLeadingNamespaceWhitespaceFixer::class,
         DeclareStrictTypesFixer::class,
 
-
         LowercaseKeywordsFixer::class,
         LowercaseStaticReferenceFixer::class,
         LowercaseCastFixer::class,
         ShortScalarCastFixer::class,
         ConstantCaseFixer::class,
-
 
         BinaryOperatorSpacesFixer::class,
         ConcatSpaceFixer::class,
@@ -125,11 +122,9 @@ return ECSConfig::configure()
         SpaceAfterSemicolonFixer::class,
         SingleQuoteFixer::class,
 
-
         ArraySyntaxFixer::class,
         ArrayListItemNewlineFixer::class,
         ArrayOpenerAndCloserNewlineFixer::class,
-
 
         ClassDefinitionFixer::class,
         ClassAttributesSeparationFixer::class,
@@ -139,12 +134,10 @@ return ECSConfig::configure()
         SingleClassElementPerStatementFixer::class,
         ProtectedToPrivateFixer::class,
 
-
         OrderedImportsFixer::class,
         SingleImportPerStatementFixer::class,
         SingleLineAfterImportsFixer::class,
         NoUnusedImportsFixer::class,
-
 
         BracesFixer::class,
         NoUselessElseFixer::class,
@@ -154,18 +147,15 @@ return ECSConfig::configure()
         NoEmptyStatementFixer::class,
         CombineConsecutiveIssetsFixer::class,
 
-
         FunctionTypehintSpaceFixer::class,
         MethodArgumentSpaceFixer::class,
         ReturnTypeDeclarationFixer::class,
-
 
         DeclareEqualNormalizeFixer::class,
         DirConstantFixer::class,
         FunctionToConstantFixer::class,
         IsNullFixer::class,
         NativeConstantInvocationFixer::class,
-
 
         PhpdocAlignFixer::class,
         PhpdocIndentFixer::class,
@@ -182,7 +172,6 @@ return ECSConfig::configure()
         PhpdocVarWithoutNameFixer::class,
         NoEmptyPhpdocFixer::class,
         GeneralPhpdocAnnotationRemoveFixer::class,
-
 
         PhpUnitDedicateAssertFixer::class,
         PhpUnitFqcnAnnotationFixer::class,

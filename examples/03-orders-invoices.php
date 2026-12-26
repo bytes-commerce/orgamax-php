@@ -2,16 +2,6 @@
 
 declare(strict_types=1);
 
-
-
-
-
-
-
-
-
-
-
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use BytesCommerce\Orgamax\OrgaMaxClient;
@@ -24,7 +14,6 @@ $client = OrgaMaxClient::create(
 
 $customerId = 'c-existing-1001';
 $articleId  = 'a-existing-42';
-
 
 $order = $client->orders()->create([
     'order' => [
@@ -41,7 +30,6 @@ $order = $client->orders()->create([
 $orderId = $order->first()['id'];
 echo "Order id={$orderId}\n";
 
-
 $invoice = $client->orders()->createInvoice(
     orderId: $orderId,
     payload: [
@@ -53,22 +41,18 @@ $invoice = $client->orders()->createInvoice(
 $invoiceId = $invoice->first()['id'];
 echo "Invoice id={$invoiceId} drafted from order {$orderId}\n";
 
-
 $client->invoices()->send($invoiceId, [
     'method' => 'email',
     'to'     => 'buchhaltung@acme.example',
 ]);
 echo "Invoice sent\n";
 
-
 $client->invoices()->lock($invoiceId);
 echo "Invoice locked\n";
-
 
 $pdf = $client->invoices()->downloadDocument($invoiceId);
 file_put_contents(__DIR__ . "/invoice-{$invoiceId}.pdf", $pdf->body());
 echo "Invoice PDF saved to examples/invoice-{$invoiceId}.pdf\n";
-
 
 $client->invoices()->addPayment($invoiceId, [
     'amount'      => 199.00,
@@ -76,7 +60,6 @@ $client->invoices()->addPayment($invoiceId, [
     'paymentType' => 'bankTransfer',
 ]);
 echo "Payment recorded\n";
-
 
 $final = $client->invoices()->get($invoiceId);
 echo "Final invoice state: " . json_encode($final->first(), JSON_PRETTY_PRINT) . "\n";

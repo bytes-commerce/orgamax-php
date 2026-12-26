@@ -2,16 +2,6 @@
 
 declare(strict_types=1);
 
-
-
-
-
-
-
-
-
-
-
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use BytesCommerce\Orgamax\Model\Common\ListResponse;
@@ -23,7 +13,6 @@ $client = OrgaMaxClient::create(
     apiSecret: getenv('ORGAMAX_API_SECRET') ?: 'demo-secret',
     ownershipId: getenv('ORGAMAX_OWNERSHIP_ID') ?: 'demo-ownership',
 );
-
 
 $emails = [];
 foreach ($client->paginate(
@@ -37,7 +26,6 @@ foreach ($client->paginate(
 
 echo "Pulled " . count($emails) . " customer email addresses\n";
 
-
 $orders = 0;
 foreach ($client->paginate(
     fn (int $limit, int $offset): ListResponse => $client->orders()->list(limit: $limit, offset: $offset, filter: "orderDate>='2026-01-01'"),
@@ -47,11 +35,3 @@ foreach ($client->paginate(
 }
 
 echo "Pulled {$orders} orders since 2026-01-01\n";
-
-
-
-
-
-
-
-
